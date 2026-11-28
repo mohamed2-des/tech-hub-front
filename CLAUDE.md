@@ -1,0 +1,118 @@
+# front-tech_hub — Web Frontend Guide
+
+React web frontend for the Laravel backend at **`C:\Users\Admin\Herd\tech_hub`**.
+From this project you drive **both** sides: the frontend here, and the backend Web API there.
+
+---
+
+## 🔴 Before touching the backend
+
+1. **Read `C:\Users\Admin\Herd\tech_hub\CLAUDE.md` first and follow it exactly.** It is the authoritative backend architecture guide (DDD layers, Core helpers, enums, Form Requests, migrations, DB protection).
+2. Every new backend endpoint for this frontend goes in **`app/Domain/Web/{Module}/`** (ADR-005):
+   - `app/Domain/Web/` — the web frontend API (this project's API)
+   - `app/Domain/Core/` — shared code used by more than one consumer (Web, later Provider/User). Its current contents will be reworked by the team — don't move or refactor existing Core modules unless asked.
+   - `app/Domain/Dashboard/` — Filament admin only
+3. Inside a module the layering is exactly: Controller → Form Request → DTO → Service → Repository (`app/Models/`) → Resource → `responseSuccess`.
+4. **Never** run `migrate:fresh`, `db:wipe`, `schema:fresh`, or full `db:seed` unless the user asks in that prompt.
+
+Not decided yet — ask the user (with pros/cons + recommendation) before the first Web module:
+- The URL prefix for Web routes in `routes/api.php` (e.g. `/api/v1/web/...` vs. no extra prefix).
+
+---
+
+## Stack
+
+React 19 · TypeScript 7 (`erasableSyntaxOnly` → no TS `enum`) · Vite 8 · Tailwind 4 · React Router 7 · TanStack Query 5 · axios · oxlint.
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Dev server on :5173 (proxies `/api` → `VITE_PROXY_TARGET`, default `http://tech_hub.test`) |
+| `npm run build` | `tsc -b && vite build` — run it to type-check after changes |
+| `npm run lint` | oxlint |
+
+Alias: `@/` → `src/`.
+
+---
+
+## Structure
+
+```
+src/
+├── api/
+│   ├── client.ts         ← axios instance + typed get/post/put/patch/del/getPaginated
+│   ├── endpoints.ts      ← every backend route (relative to /api/v1); 🔒 = auth:sanctum
+│   ├── errors.ts         ← ApiError (status helpers), toApiError, getErrorMessage
+│   ├── queryKeys.ts      ← central hierarchical React Query keys
+│   ├── services/*.service.ts  ← one object per domain, thin wrappers over client helpers
+│   └── index.ts          ← barrel
+├── hooks/api/use*Api.ts  ← React Query hooks per domain (useQuery/useMutation)
+├── features/auth/        ← AuthContext, AuthProvider, guards (ProtectedRoute, GuestRoute)
+├── types/
+│   ├── api.ts            ← ApiResponse<T>, Pagination, Paginated<T>, LabeledValue, EmptyData
+│   ├── enums.ts          ← mirrors of backend app/Enums as `as const` objects
+│   ├── models.ts         ← backend Resource shapes
+│   └── payloads.ts       ← request bodies
+├── lib/                  ← env, locale (ar default, RTL), phone, storage, formData, queryClient
+├── layouts/ · pages/ · routes/router.tsx
+```
+
+---
+
+## Adding an endpoint end-to-end (the usual task)
+
+**Backend** (`tech_hub`, following its CLAUDE.md):
+1. Check `app/Domain/Core/` for a service/DTO to reuse.
+2. Build the module in `app/Domain/Web/{Module}/` (DTO, Request, Controller, Resource, Service); repository in `app/Models/{Model}/`.
+3. Register the route in `routes/api.php` under `v1`, `auth:sanctum` if needed.
+4. Lang keys in both `lang/en` and `lang/ar`.
+
+**Frontend** (here), in this order:
+1. `types/models.ts` (Resource shape) + `types/payloads.ts` (body) + `types/enums.ts` if a new enum appears.
+2. `api/endpoints.ts` — add the path, mark 🔒 if authenticated.
+3. `api/services/{domain}.service.ts` — thin function returning the envelope; export from `api/index.ts`.
+4. `api/queryKeys.ts` — add keys for queries.
+5. `hooks/api/use{Domain}Api.ts` — `useQuery` / `useMutation`; invalidate or `setQueryData` on success; export from `hooks/api/index.ts`.
+6. `npm run build` to type-check.
+
+---
+
+## Contract with the backend (must stay in sync)
+
+- Envelope: `{ status, message, data, pagination }`. `status: false` on 2xx is rejected as `ApiError` by the client.
+- 422 returns **only the first error** in `message` — no per-field `errors` object.
+- Every enum/status in a Resource is `{ id, name }` → type it as `LabeledValue`.
+- Enums: plain `as const` objects + derived type (no TS `enum`). Comment which backend enum it mirrors.
+- Phones: backend stores `5XXXXXXXX`; always send `normalizePhone()` from `lib/phone.ts`.
+- Multipart: use `toFormData()` (Laravel bracket conventions, booleans → 1/0).
+- Locale: `Accept-Language` is sent automatically; default `ar` (RTL). Backend `users.lang`: 1 = ar, 2 = en.
+- Auth: Sanctum Bearer token in localStorage (`tech_hub.token`); 401 clears it and fires `api:unauthorized`.
+
+---
+
+## Code rules
+
+- Match the existing pattern of sibling files before inventing a new one.
+- Components never call axios directly — always service → hook.
+- No query keys inline in components — always `queryKeys`.
+- Typed everything; no `any`.
+- No drive-by refactors outside the request.
+
+---
+
+## Second Brain (Notion)
+
+Architecture notes live in Notion, page **tech-hub** (`426f1c64-67df-808f-97fe-ec5f9c217b85`). Notion MCP is configured globally.
+
+| Page | ID |
+|---|---|
+| 📋 Domain Modules | `426f1c64-67df-81cc-98b8-c7a15d7e4d72` |
+| └ 🌐 Web — module table | `426f1c64-67df-811a-9b35-d79279fce6af` |
+| 📐 Architecture Decisions | `426f1c64-67df-81b7-8d40-ff8694772c3d` |
+| 🔧 Core Helpers Reference | `426f1c64-67df-8114-a4d4-d31c0591933b` |
+| 💻 Frontend (front-tech_hub) | `426f1c64-67df-8147-91ea-da56fea8a1d7` |
+
+Sync rules:
+- New Web module built → add a row on the 🌐 Web page.
+- New architecture decision → new ADR page under Architecture Decisions.
+- Always read a page before editing it. When using `replace_content` on a parent, keep its `<page url="...">` lines or child pages are dropped.
+- To create a sub-page: `API-update-page-markdown` on the parent with `<page>Title</page>` (`API-post-page` returns 403 for this integration).

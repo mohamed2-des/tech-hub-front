@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المشربية — sketch</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1440px; height: 900px; overflow: hidden; background: #161210; font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif; color: #f1f4f6; }
+  nav { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; border-bottom: 1px solid #2a221d; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .links { display: flex; gap: 36px; font-size: 15px; color: #b9b0a8; }
+  .screen { position: relative; height: 470px; margin: 0 64px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 14px; background:
+      repeating-linear-gradient(45deg, #241c17 0 6px, transparent 6px 26px),
+      repeating-linear-gradient(-45deg, #241c17 0 6px, transparent 6px 26px), #1d1713; }
+  .win { position: relative; border: 6px solid #2e241e; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .win.cobalt { background: linear-gradient(#2348c9cc, #2348c955); }
+  .win.emerald { background: linear-gradient(#0f8a66cc, #0f8a6655); }
+  .win.amber { background: linear-gradient(#e3a22dcc, #e3a22d55); color: #161210; }
+  .win.dim { background: #2348c922; }
+  .win.big { grid-row: span 2; }
+  .win h3 { font-size: 30px; line-height: 1.35; font-weight: 800; }
+  .win.big h3 { font-size: 44px; }
+  .src { margin-top: 10px; font-size: 13px; border-top: 2px solid currentColor; padding-top: 8px; opacity: .85; }
+  .floor { height: 358px; background: #f1f4f6; color: #161210; position: relative; padding: 48px 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+  .floor::before { content: ""; position: absolute; inset: 0; background:
+      repeating-linear-gradient(45deg, #16121012 0 4px, transparent 4px 30px),
+      repeating-linear-gradient(-45deg, #16121012 0 4px, transparent 4px 30px); pointer-events: none; }
+  .kicker { font-size: 15px; color: #2348c9; font-weight: 700; }
+  .floor h1 { font-size: 64px; line-height: 1.25; font-weight: 900; margin-top: 10px; }
+  .cta { display: inline-block; margin-top: 26px; background: #161210; color: #f1f4f6; font-size: 24px; font-weight: 800; padding: 18px 34px; }
+  .side { align-self: end; font-size: 18px; line-height: 1.9; }
+  .side .row { border-top: 2px solid #161210; padding: 10px 0; font-size: 24px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <nav><div class="logo">Tech Hub</div><div class="links"><span>شروحات</span><span>أخبار</span><span>مراجعات</span><span>النشرة</span><span>EN</span></div></nav>
+  <section class="screen">
+    <div class="win big cobalt"><h3>بناء API بـ Laravel خطوة بخطوة</h3><div class="src">شرح · فريق Tech Hub · ١٢ دقيقة</div></div>
+    <div class="win amber"><h3>إطلاق نموذج جديد للذكاء</h3><div class="src">خبر · The Verge</div></div>
+    <div class="win dim"><h3>&nbsp;</h3></div>
+    <div class="win emerald"><h3>مراجعة: أفضل لابتوب للمطورين</h3><div class="src">مراجعة · فريق Tech Hub</div></div>
+    <div class="win dim"><h3>&nbsp;</h3></div>
+  </section>
+  <section class="floor">
+    <div><div class="kicker">مقالات مختارة + أهم ما في الويب التقني</div><h1>محتوى تقني بالعربي، مصفّى من الزحمة</h1><span class="cta">ابدأ القراءة</span></div>
+    <div class="side"><div class="row">أحدث الشروحات</div><div class="row">أخبار اليوم</div><div class="row">اشترك في النشرة</div></div>
+  </section>
+</body>
+</html>
