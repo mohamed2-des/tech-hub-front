@@ -1,7 +1,44 @@
 /**
  * Response shapes, one per backend API Resource (app/Domain/Core/** /Http/Resources).
  */
-import type { LangValue, PaymentMethod, RoleType } from './enums'
+import type { LabeledValue } from './api'
+import type { ArticleSource, LangValue, PaymentMethod, RoleType } from './enums'
+
+/* ----------------------------- Articles --------------------------- */
+
+/** Web ArticleCategoryResource */
+export interface ArticleCategory {
+  id: number
+  slug: string
+  name: string
+}
+
+/** Web ArticleResource (list shape, no body) */
+export interface Article {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  category: ArticleCategory | null
+  /** manual (team) or rss (imported) */
+  source: LabeledValue<ArticleSource>
+  /** Original publisher name, for RSS items */
+  source_name: string | null
+  /** Link to the original article, for RSS items */
+  source_url: string | null
+  cover: string | null
+  reading_minutes: number | null
+  is_featured: boolean
+  /** Language the article is written in (RSS items are usually English) */
+  lang: LangValue
+  published_at: string
+}
+
+/** Web ArticleDetailsResource */
+export interface ArticleDetails extends Article {
+  /** Full HTML/text body; null for RSS items (summary + link only) */
+  body: string | null
+}
 
 /* ----------------------------- Shared ----------------------------- */
 

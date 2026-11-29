@@ -54,6 +54,7 @@ Success means visitors read, come back, and subscribe to the newsletter.
 
 - The name **Tech Hub** is final.
 - The final logo exists. The user still has to send the file.
+- Arabic copy is written in plain Modern Standard Arabic (فصحى مبسّطة) across interface text and articles, not in a dialect. The user confirmed this for a professional editorial voice.
 
 ## Evidence on Hand
 

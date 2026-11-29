@@ -1,4 +1,4 @@
-import type { PageParams, WalletFilter } from '@/types'
+import type { ArticlesQuery, PageParams, WalletFilter } from '@/types'
 
 /**
  * Central React Query keys. Hierarchical so a whole group can be invalidated,
@@ -39,5 +39,12 @@ export const queryKeys = {
   chat: {
     all: ['chat'] as const,
     messages: (chatId: number) => ['chat', chatId, 'messages'] as const,
+  },
+  articles: {
+    all: ['articles'] as const,
+    list: (params?: ArticlesQuery) => ['articles', 'list', params ?? {}] as const,
+    featured: ['articles', 'featured'] as const,
+    detail: (slug: string) => ['articles', 'detail', slug] as const,
+    categories: ['articles', 'categories'] as const,
   },
 } as const

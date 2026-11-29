@@ -119,6 +119,21 @@ export interface CouponPayload {
   order_id: number
 }
 
+/* --------------------------- Web: content -------------------------- */
+
+/** GET /web/articles query params */
+export interface ArticlesQuery {
+  page?: number
+  /** Category slug */
+  category?: string
+  search?: string
+}
+
+/** POST /web/newsletter/subscribe */
+export interface SubscribeNewsletterPayload {
+  email: string
+}
+
 /* ------------------------------ Chat ------------------------------ */
 
 /** StoreChatRequest — `message` is required unless a `file` is attached */

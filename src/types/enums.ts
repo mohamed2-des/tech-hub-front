@@ -74,6 +74,13 @@ export const RatingTarget = {
 } as const
 export type RatingTarget = (typeof RatingTarget)[keyof typeof RatingTarget]
 
+/** App\Enums\Article\ArticleSourceEnum — where an article came from */
+export const ArticleSource = {
+  MANUAL: 1,
+  RSS: 2,
+} as const
+export type ArticleSource = (typeof ArticleSource)[keyof typeof ArticleSource]
+
 /** App\Enums\SystemNotification\NotificationEnum — `type` of a notification */
 export const NotificationType = {
   NEW_RESERVATION: 1,

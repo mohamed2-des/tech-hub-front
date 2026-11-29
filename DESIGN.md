@@ -1,0 +1,57 @@
+---
+name: Tech Hub
+description: Arabic-first tech reading, set in the manner of Medium — a quiet white page where the story leads.
+colors:
+  paper: "#ffffff"
+  wash: "#f9f9f9"
+  hero: "#f7f4ed"
+  ink: "#242424"
+  ink-soft: "#6b6b6b"
+  rule: "#f2f2f2"
+  rule-strong: "#e5e5e5"
+  pill: "#f2f2f2"
+  button: "#191919"
+  accent: "#1a8917"
+  accent-deep: "#156d12"
+  newsletter: "#e6f2e5"
+typography:
+  wordmark: { fontFamily: "Noto Naskh Arabic, Charter, Georgia, serif", fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.02em" }
+  hero: { fontFamily: "Noto Naskh Arabic, Charter, Georgia, serif", fontSize: "clamp(2.75rem, 7vw, 5.5rem)", fontWeight: 700, lineHeight: 1.15 }
+  article-title: { fontFamily: "Alexandria, sans-serif", fontSize: "clamp(1.85rem, 4.5vw, 2.625rem)", fontWeight: 700, lineHeight: 1.35 }
+  story-title: { fontFamily: "Alexandria, sans-serif", fontSize: "1.5rem", fontWeight: 700, lineHeight: 1.45 }
+  excerpt: { fontFamily: "Noto Naskh Arabic, serif", fontSize: "1rem", lineHeight: 1.75 }
+  body: { fontFamily: "Noto Naskh Arabic, serif", fontSize: "1.25rem", lineHeight: 2 }
+  label: { fontFamily: "Alexandria, sans-serif", fontSize: "0.8125rem", fontWeight: 400 }
+rounded:
+  pill: "9999px"
+  panel: "6px"
+spacing:
+  gutter-mobile: "20px"
+  gutter-desktop: "40px"
+  reading-column: "680px"
+  sidebar: "352px"
+---
+
+# Design System: Tech Hub
+
+## Overview
+
+**North Star: "The story leads."** The user pinned Medium.com's visual style (2026-11-29). White page, near-black ink, hairline greys, pill controls, one serif voice for the brand and for reading, one sans for titles and UI. It replaces the earlier "Today's Edition" broadsheet world.
+
+## Layout
+- Sticky white header (72px) closed by a 1px ink rule: serif wordmark at the start; language, newsletter link and a black "create account" pill at the end.
+- Landing: a warm `#f7f4ed` hero (big serif line, tagline, black "start reading" pill) closed by an ink rule, then an 84rem container split into a 680px feed column and a 22rem sticky sidebar with a hairline start border. Below 1024px the sidebar stacks after the feed.
+- Article: a single 680px column.
+
+## Components
+- **Feed tabs:** a sticky row of text buttons over a hairline; the active tab gets a 1px ink underline. They filter by category.
+- **Story row:** author line (round monogram avatar, author or source, · category), bold sans title, 2-line serif excerpt, then date · reading time (or "summary" for RSS items). A cover thumbnail sits at the end only when one exists. Rows are divided by `rule` hairlines.
+- **Sidebar:** demo notice on `wash`, team picks (small rows), recommended topics as grey pills (black when active, same filter as the tabs), and the newsletter card on a soft green panel with a rounded field and a black pill.
+- **Buttons:** black (`button`) pills; the secondary variant is a 1px ink outline pill.
+- **Avatars:** ink circle with "T" for the team; grey circle with the source's initial for RSS items.
+
+## Rules
+- Green (`accent`) is used only for interaction: focus ring, caret, inline source links, success text. It never fills regions.
+- Every RSS item credits its source in the author line, and the article page links back to it.
+- No shadows. Rounded corners only on pills (full) and panels (6px).
+- Reading text is serif (Noto Naskh Arabic) at 1.25rem/2 in Arabic, 1.6 in English.

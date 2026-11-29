@@ -18,11 +18,11 @@ related_targets: ["src/features/landing"]
   - Arabic first (RTL) with an English toggle.
   - No invented numbers or testimonials.
   - The logo file is still pending, so the wordmark is set in type for now.
-- **Chosen direction:** the editorial tech magazine, from the safer register re-roll.
-- **Memorable moment:** the front page reads like today's edition. The team's curated lead story sits beside a numbered wire column from the wider tech web, and each wire item carries its source.
+- **Chosen direction:** pinned by the user on 2026-11-29: Medium.com visual style (replaces the earlier broadsheet edition). See DESIGN.md.
+- **Memorable moment:** a calm Medium-style home: serif welcome, then a single reading feed with category tabs beside team picks, topic pills and the newsletter card.
 - **Unresolved:** what an account unlocks; the real logo.
 
-## Direction contract
+## Direction contract (superseded 2026-11-29 by the Medium pin; kept for history)
 
 THESIS: Tech Hub's front page is an edition, not a feed. A ruled, multi-column front page with a dominant lead story replaces the blog template of a hero over equal cards. Curation and aggregation are shown side by side.
 

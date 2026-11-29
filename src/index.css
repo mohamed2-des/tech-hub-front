@@ -1,9 +1,78 @@
 @import 'tailwindcss';
 
-:root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+/*
+ * Reading-first world, in the manner of Medium: white page, near-black ink,
+ * hairline greys, one quiet green for interaction, pill-shaped controls.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-wash: #f9f9f9;
+  --color-ink: #242424;
+  --color-ink-soft: #6b6b6b;
+  --color-rule: #f2f2f2;
+  --color-rule-strong: #e5e5e5;
+  --color-pill: #f2f2f2;
+  --color-button: #191919;
+  --color-accent: #1a8917;
+  --color-accent-deep: #156d12;
+
+  --font-ui: 'Alexandria', 'Noto Naskh Arabic', system-ui, sans-serif;
+  --font-serif: 'Noto Naskh Arabic', Charter, 'Bitstream Charter', Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    scrollbar-color: #c4c4c4 var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-feature-settings: 'kern';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #c9e9c7;
+    color: var(--color-ink);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Reading prose: serif, long measure, generous leading (Arabic needs more than Latin) */
+  .prose-read {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 2;
+    letter-spacing: 0;
+  }
+  .prose-read:lang(en) {
+    line-height: 1.6;
+    letter-spacing: -0.003em;
+  }
 }

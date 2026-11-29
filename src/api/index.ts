@@ -11,3 +11,4 @@ export {
   loyaltyService,
 } from './services/account.service'
 export { ratingService, couponService, chatService } from './services/user.service'
+export { articlesService, newsletterService } from './services/web.service'

@@ -56,4 +56,12 @@ export const endpoints = {
     byChat: (chatId: number | string) => `/messages/chat/${chatId}`, // 🔒
     send: '/messages/send', // 🔒
   },
+  /** Web frontend API (app/Domain/Web) — all public */
+  web: {
+    articles: '/web/articles',
+    featuredArticles: '/web/articles/featured',
+    article: (slug: string) => `/web/articles/${slug}`,
+    articleCategories: '/web/article-categories',
+    subscribeNewsletter: '/web/newsletter/subscribe',
+  },
 } as const

@@ -15,8 +15,7 @@ From this project you drive **both** sides: the frontend here, and the backend W
 3. Inside a module the layering is exactly: Controller → Form Request → DTO → Service → Repository (`app/Models/`) → Resource → `responseSuccess`.
 4. **Never** run `migrate:fresh`, `db:wipe`, `schema:fresh`, or full `db:seed` unless the user asks in that prompt.
 
-Not decided yet — ask the user (with pros/cons + recommendation) before the first Web module:
-- The URL prefix for Web routes in `routes/api.php` (e.g. `/api/v1/web/...` vs. no extra prefix).
+5. Web routes live under **`/api/v1/web/...`** (decided by the user, 2026-11-29): a `Route::prefix('web')` group inside `v1` in `routes/api.php`. Existing Web modules: `Articles` (articles, featured, show by slug, article-categories) and `Newsletter` (subscribe). RSS import: `php artisan articles:import-rss [--sync]`, scheduled hourly in `routes/console.php`.
 
 ---
 
