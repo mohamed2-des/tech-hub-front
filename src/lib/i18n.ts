@@ -41,8 +41,19 @@ const dictionary = {
     'account.title': 'أنشئ حسابك في {brand}',
     'account.body': 'سجّل برقم جوالك في خطوة واحدة.',
     'account.cta': 'إنشاء حساب',
-    demoNote: 'المقالات المعروضة أمثلة تجريبية إلى حين ربط المحتوى الحقيقي.',
-    demoBadge: 'محتوى تجريبي',
+    'filter.lang': 'لغة المقالات',
+    'filter.langAll': 'كل اللغات',
+    'feed.loadMore': 'عرض المزيد',
+    'feed.loading': 'جارٍ التحميل…',
+    'feed.error': 'تعذّر تحميل المقالات. تحقّق من اتصالك ثم أعد المحاولة.',
+    retry: 'إعادة المحاولة',
+    'search.open': 'البحث في المقالات',
+    'search.title': 'ابحث في المقالات',
+    'search.label': 'كلمة البحث',
+    'search.placeholder': 'ابحث عن موضوع أو تقنية',
+    'search.hint': 'اكتب حرفين على الأقل لتظهر النتائج.',
+    'search.empty': 'لا توجد مقالات تطابق هذا البحث. جرّب كلمة أخرى، أو اختر كل اللغات.',
+    'article.error': 'تعذّر تحميل المقال. تحقّق من اتصالك ثم أعد المحاولة.',
     rights: 'جميع الحقوق محفوظة لـ {brand}',
     readAtSource: 'اقرأ المقال كاملًا في المصدر',
     backHome: 'العودة إلى الصفحة الرئيسية',
@@ -85,8 +96,19 @@ const dictionary = {
     'account.title': 'Create your {brand} account',
     'account.body': 'Sign up with your mobile number in one step.',
     'account.cta': 'Create account',
-    demoNote: 'The articles shown are demo examples until real content is connected.',
-    demoBadge: 'Demo content',
+    'filter.lang': 'Article language',
+    'filter.langAll': 'All languages',
+    'feed.loadMore': 'Show more',
+    'feed.loading': 'Loading…',
+    'feed.error': 'Couldn’t load the articles. Check your connection and try again.',
+    retry: 'Try again',
+    'search.open': 'Search articles',
+    'search.title': 'Search articles',
+    'search.label': 'Search term',
+    'search.placeholder': 'Search for a topic or technology',
+    'search.hint': 'Type at least two characters to see results.',
+    'search.empty': 'No articles match this search. Try another word, or choose all languages.',
+    'article.error': 'Couldn’t load this article. Check your connection and try again.',
     rights: 'All rights reserved, {brand}',
     readAtSource: 'Read the full article at the source',
     backHome: 'Back to the front page',
@@ -115,5 +137,23 @@ export function formatReadingTime(minutes: number, locale: Locale): string {
       return `${n} دقائق قراءة`
     default:
       return `${n} دقيقة قراءة`
+  }
+}
+
+/** Search result count with correct Arabic number agreement (نتيجة / نتيجتان / نتائج / نتيجة). */
+export function formatResultCount(count: number, locale: Locale): string {
+  if (locale === 'en') return count === 1 ? '1 result' : `${new Intl.NumberFormat('en').format(count)} results`
+  const n = new Intl.NumberFormat('ar-EG').format(count)
+  switch (new Intl.PluralRules('ar').select(count)) {
+    case 'zero':
+      return 'لا نتائج'
+    case 'one':
+      return 'نتيجة واحدة'
+    case 'two':
+      return 'نتيجتان'
+    case 'few':
+      return `${n} نتائج`
+    default:
+      return `${n} نتيجة`
   }
 }

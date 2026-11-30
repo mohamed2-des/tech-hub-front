@@ -1,7 +1,7 @@
 /**
  * Request bodies, one per backend Form Request (app/Domain/Core/** /Http/Requests).
  */
-import type { LangValue, RatingTarget } from './enums'
+import type { LangValue } from './enums'
 
 /* ------------------------------ Auth ------------------------------ */
 
@@ -93,52 +93,21 @@ export interface UpdateLanguagePayload {
   language: LangValue
 }
 
-/* ----------------------------- Wallet ----------------------------- */
-
-export interface DepositPayload {
-  amount: number
-}
-
-/* ----------------------------- Rating ----------------------------- */
-
-/** StoreRatingRequest */
-export interface RateUserPayload {
-  rated_user_id: number
-  type: RatingTarget
-  /** Order id when type = 1, reservation id when type = 2 */
-  rateable_id: number
-  rating: 1 | 2 | 3 | 4 | 5
-  comment?: string | null
-}
-
-/* ----------------------------- Coupon ----------------------------- */
-
-/** ApplyCouponRequest (used by both apply and remove) */
-export interface CouponPayload {
-  code: string
-  order_id: number
-}
-
 /* --------------------------- Web: content -------------------------- */
 
 /** GET /web/articles query params */
 export interface ArticlesQuery {
   page?: number
+  per_page?: number
   /** Category slug */
   category?: string
+  /** Language the articles are written in */
+  lang?: LangValue
+  /** Matches title and excerpt */
   search?: string
 }
 
 /** POST /web/newsletter/subscribe */
 export interface SubscribeNewsletterPayload {
   email: string
-}
-
-/* ------------------------------ Chat ------------------------------ */
-
-/** StoreChatRequest — `message` is required unless a `file` is attached */
-export interface SendMessagePayload {
-  chat_id: number
-  message?: string | null
-  file?: File | null
 }

@@ -13,7 +13,7 @@ related_targets: ["src/features/landing"]
   1. Read: open an article.
   2. Subscribe to the newsletter.
   3. Create an account.
-- **Content:** demo articles (marked synthetic) until `/api/v1/web/articles` exists. Every RSS item credits its source.
+- **Content:** real articles from `/api/v1/web/articles` (manual + RSS) since 2026-12-01; the demo set is gone. Every RSS item credits its source.
 - **Constraints:**
   - Arabic first (RTL) with an English toggle.
   - No invented numbers or testimonials.

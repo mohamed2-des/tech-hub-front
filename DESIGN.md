@@ -39,14 +39,18 @@ spacing:
 **North Star: "The story leads."** The user pinned Medium.com's visual style (2026-11-29). White page, near-black ink, hairline greys, pill controls, one serif voice for the brand and for reading, one sans for titles and UI. It replaces the earlier "Today's Edition" broadsheet world.
 
 ## Layout
-- Sticky white header (72px) closed by a 1px ink rule: serif wordmark at the start; language, newsletter link and a black "create account" pill at the end.
+- Sticky white header (72px) closed by a 1px ink rule: serif wordmark at the start; a search icon (authored magnifier, 1.75 stroke), language, newsletter link and a black "create account" pill at the end. Wordmark and pill never wrap.
 - Landing: a warm `#f7f4ed` hero (big serif line, tagline, black "start reading" pill) closed by an ink rule, then an 84rem container split into a 680px feed column and a 22rem sticky sidebar with a hairline start border. Below 1024px the sidebar stacks after the feed.
 - Article: a single 680px column.
+- Search (`/search`): a single 680px column — title, a grey pill search field, then the result count and the language control over the story list.
 
 ## Components
-- **Feed tabs:** a sticky row of text buttons over a hairline; the active tab gets a 1px ink underline. They filter by category.
+- **Feed tabs:** a sticky row of text buttons over a hairline; the active tab gets a 1px ink underline. They filter by category. The language control sits at the end of the same bar.
+- **Language control:** a grey pill holding three options (all languages · العربية · English, each name in its own language); the active one is a white pill. Filters live in the URL (`?category=&lang=&q=`).
+- **Load more:** a secondary outline pill centred under the list; it reads "loading…" while fetching and disappears on the last page. Loading uses skeleton rows in the story-row rhythm (pulse only when motion is allowed); errors offer a retry outline pill.
 - **Story row:** author line (round monogram avatar, author or source, · category), bold sans title, 2-line serif excerpt, then date · reading time (or "summary" for RSS items). A cover thumbnail sits at the end only when one exists. Rows are divided by `rule` hairlines.
-- **Sidebar:** demo notice on `wash`, team picks (small rows), recommended topics as grey pills (black when active, same filter as the tabs), and the newsletter card on a soft green panel with a rounded field and a black pill.
+- **Sidebar:** team picks (featured articles) (small rows), recommended topics as grey pills (black when active, same filter as the tabs), and the newsletter card on a soft green panel with a rounded field and a black pill.
+- **Article prose (Markdown):** headings switch to the sans UI voice; lists, an ink-bar blockquote (italic only in English), tables that scroll inside the column. Code is always LTR in the platform monospace: inline code on a `pill` chip, blocks on `wash` with a hairline border and 6px radius, highlighted with a quiet light set (red keywords, navy strings, violet functions, blue literals, brown types, `ink-soft` comments), every token ≥4.5:1.
 - **Buttons:** black (`button`) pills; the secondary variant is a 1px ink outline pill.
 - **Avatars:** ink circle with "T" for the team; grey circle with the source's initial for RSS items.
 

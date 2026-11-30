@@ -36,6 +36,26 @@ export function ArrowIcon({ className = '' }: { className?: string }) {
   )
 }
 
+/** Authored magnifier, same 1.75 stroke as ArrowIcon; the handle leans toward the reading direction's end. */
+export function SearchIcon({ className = '' }: { className?: string }) {
+  const { dir } = useLocale()
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={`h-5 w-5 ${dir === 'rtl' ? '-scale-x-100' : ''} ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.5 15.5 20 20" />
+    </svg>
+  )
+}
+
 const isTeam = (article: Article) => article.source.id === ArticleSource.MANUAL
 
 /** Who published it: the team, or the outside source an RSS item came from. */

@@ -18,6 +18,8 @@
 
   --font-ui: 'Alexandria', 'Noto Naskh Arabic', system-ui, sans-serif;
   --font-serif: 'Noto Naskh Arabic', Charter, 'Bitstream Charter', Georgia, serif;
+  /* Code only: the platform's own monospace, which every reader's OS renders well */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -74,5 +76,149 @@
   .prose-read:lang(en) {
     line-height: 1.6;
     letter-spacing: -0.003em;
+  }
+
+  /* Markdown inside the reading column: paragraphs breathe, headings switch to the sans UI voice */
+  .prose-read > * + * {
+    margin-top: 1.5em;
+  }
+  .prose-read :is(h2, h3) {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .prose-read h2 {
+    margin-top: 2.25em;
+    font-size: 1.5rem;
+    line-height: 1.45;
+  }
+  .prose-read h3 {
+    margin-top: 2em;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  .prose-read :is(h2, h3) + * {
+    margin-top: 0.75em;
+  }
+  .prose-read :is(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+  .prose-read ul {
+    list-style: disc;
+  }
+  .prose-read ol {
+    list-style: decimal;
+  }
+  .prose-read li + li {
+    margin-top: 0.5em;
+  }
+  .prose-read li::marker {
+    color: var(--color-ink-soft);
+  }
+  .prose-read a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .prose-read a:hover {
+    color: var(--color-accent-deep);
+  }
+  .prose-read blockquote {
+    padding-inline-start: 1.25em;
+    border-inline-start: 3px solid var(--color-ink);
+    color: var(--color-ink-soft);
+  }
+  /* Arabic has no true italic (browsers fake a slant), so only Latin quotes lean */
+  .prose-read:lang(en) blockquote {
+    font-style: italic;
+  }
+  .prose-read hr {
+    border: 0;
+    text-align: center;
+  }
+  .prose-read hr::before {
+    content: '···';
+    letter-spacing: 1em;
+    color: var(--color-ink-soft);
+  }
+  .prose-read img {
+    width: 100%;
+    height: auto;
+  }
+  .prose-read strong {
+    font-weight: 700;
+  }
+
+  /* Code is always left to right and in a real monospace face, whatever the page language */
+  .prose-read :is(code, pre) {
+    font-family: var(--font-mono);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .prose-read :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background: var(--color-pill);
+    font-size: 0.85em;
+  }
+  .prose-read pre {
+    overflow-x: auto;
+    padding: 1.25rem 1.5rem;
+    border-radius: 6px;
+    background: var(--color-wash);
+    border: 1px solid var(--color-rule-strong);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    text-align: left;
+    tab-size: 2;
+  }
+
+  /* Tables scroll inside the column rather than widening the page */
+  .prose-table {
+    overflow-x: auto;
+  }
+  .prose-read table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .prose-read :is(th, td) {
+    padding: 0.6em 0.9em;
+    border-bottom: 1px solid var(--color-rule-strong);
+    text-align: start;
+  }
+  .prose-read th {
+    font-weight: 700;
+    border-bottom-color: var(--color-ink);
+  }
+
+  /*
+   * Code colours: a quiet light set, every token ≥4.5:1 on the wash background.
+   * Only used inside code blocks; green stays reserved for interaction.
+   */
+  .prose-read .hljs-comment,
+  .prose-read .hljs-quote {
+    color: var(--color-ink-soft);
+    font-style: italic;
+  }
+  .prose-read :is(.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-meta .hljs-keyword) {
+    color: #b42318;
+  }
+  .prose-read :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+    color: #0a3069;
+  }
+  .prose-read :is(.hljs-title, .hljs-title.function_, .hljs-section) {
+    color: #6639ba;
+  }
+  .prose-read :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-attribute) {
+    color: #0550ae;
+  }
+  .prose-read :is(.hljs-type, .hljs-class .hljs-title, .hljs-tag, .hljs-name, .hljs-symbol) {
+    color: #953800;
+  }
+  .prose-read .hljs-deletion {
+    color: #b42318;
   }
 }

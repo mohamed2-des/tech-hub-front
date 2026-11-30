@@ -13,35 +13,6 @@ export const useCities = () =>
     staleTime: LOOKUP_STALE_TIME,
   })
 
-export const useCancelReasons = () =>
-  useQuery({
-    queryKey: queryKeys.shared.cancelReasons,
-    queryFn: async () => (await sharedService.getCancelReasons()).data,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
-export const usePaymentMethods = () =>
-  useQuery({
-    queryKey: queryKeys.shared.paymentMethods,
-    queryFn: async () => (await sharedService.getPaymentMethods()).data,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
-export const useCategories = () =>
-  useQuery({
-    queryKey: queryKeys.shared.categories,
-    queryFn: async () => (await sharedService.getCategories()).data,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
-export const useSubCategories = (categoryId: number | null | undefined) =>
-  useQuery({
-    queryKey: queryKeys.shared.subCategories(categoryId ?? 0),
-    queryFn: async () => (await sharedService.getSubCategories(categoryId!)).data,
-    enabled: !!categoryId,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
 /* ----------------------------- Static ----------------------------- */
 
 export const usePrivacy = () =>
@@ -62,6 +33,13 @@ export const useAboutUs = () =>
   useQuery({
     queryKey: queryKeys.static.aboutUs,
     queryFn: async () => (await staticService.getAboutUs()).data.content,
+    staleTime: LOOKUP_STALE_TIME,
+  })
+
+export const useSocialLinks = () =>
+  useQuery({
+    queryKey: queryKeys.static.socialLinks,
+    queryFn: async () => (await staticService.getSocialLinks()).data,
     staleTime: LOOKUP_STALE_TIME,
   })
 

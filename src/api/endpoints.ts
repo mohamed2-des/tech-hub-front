@@ -3,6 +3,7 @@
  * 🔒 = requires auth (auth:sanctum).
  */
 export const endpoints = {
+  /** Legacy phone/OTP auth from the backend template; rebuilt in step 3 (email + Google). */
   auth: {
     checkPhone: '/auth/check-phone',
     login: '/auth/login',
@@ -21,40 +22,15 @@ export const endpoints = {
     privacy: '/static/privacy',
     terms: '/static/terms',
     aboutUs: '/static/about-us',
+    socialLinks: '/static/social-links',
     faqs: '/static/faqs',
     contactUs: '/static/contact-us',
   },
   shared: {
-    categories: '/shared/categories',
-    subCategories: (categoryId: number | string) => `/shared/${categoryId}/sub-categories`,
     cities: '/shared/cities',
-    cancelReasons: '/shared/cancel-reasons',
-    paymentMethods: '/shared/payment-methods',
   },
   settings: {
-    changeNotificationStatus: '/settings/change-notification-status', // 🔒
     updateLanguage: '/settings/update-language', // 🔒
-  },
-  notifications: {
-    list: '/notifications', // 🔒
-    markAsRead: '/notifications/mark-as-read', // 🔒
-  },
-  wallet: {
-    history: '/wallet/history', // 🔒
-    deposit: '/wallet/deposit', // 🔒
-  },
-  loyaltyPoints: {
-    index: '/loyalty-points', // 🔒
-  },
-  user: {
-    rateUser: '/user/rate-user', // 🔒
-    ratings: '/user/ratings', // 🔒
-    applyCoupon: '/user/coupons/apply', // 🔒
-    removeCoupon: '/user/coupons/remove', // 🔒
-  },
-  messages: {
-    byChat: (chatId: number | string) => `/messages/chat/${chatId}`, // 🔒
-    send: '/messages/send', // 🔒
   },
   /** Web frontend API (app/Domain/Web) — all public */
   web: {
