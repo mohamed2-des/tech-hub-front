@@ -3,21 +3,6 @@
  * 🔒 = requires auth (auth:sanctum).
  */
 export const endpoints = {
-  /** Legacy phone/OTP auth from the backend template; rebuilt in step 3 (email + Google). */
-  auth: {
-    checkPhone: '/auth/check-phone',
-    login: '/auth/login',
-    register: '/auth/register',
-    technicalRegister: '/auth/technical-register',
-    companyRegister: '/auth/company-register',
-    profile: '/auth/profile', // 🔒
-    updateProfile: '/auth/update-profile', // 🔒
-    updateCompanyProfile: '/auth/update-company-profile', // 🔒
-    updateLocation: '/auth/update-location', // 🔒
-    logout: '/auth/logout', // 🔒
-    deleteAccount: '/auth/delete-account', // 🔒
-    checkDeleteAccount: '/auth/check-delete-account', // 🔒
-  },
   static: {
     privacy: '/static/privacy',
     terms: '/static/terms',
@@ -26,18 +11,31 @@ export const endpoints = {
     faqs: '/static/faqs',
     contactUs: '/static/contact-us',
   },
-  shared: {
-    cities: '/shared/cities',
-  },
-  settings: {
-    updateLanguage: '/settings/update-language', // 🔒
-  },
-  /** Web frontend API (app/Domain/Web) — all public */
+  /** Web frontend API (app/Domain/Web) */
   web: {
     articles: '/web/articles',
     featuredArticles: '/web/articles/featured',
     article: (slug: string) => `/web/articles/${slug}`,
     articleCategories: '/web/article-categories',
     subscribeNewsletter: '/web/newsletter/subscribe',
+    auth: {
+      register: '/web/auth/register',
+      login: '/web/auth/login',
+      logout: '/web/auth/logout', // 🔒
+      me: '/web/auth/me', // 🔒
+      /** Signed link: `?expires&signature` are appended by the caller */
+      verifyEmail: (id: string, hash: string) => `/web/auth/email/verify/${id}/${hash}`,
+      resendVerification: '/web/auth/email/resend', // 🔒
+      forgotPassword: '/web/auth/forgot-password',
+      resetPassword: '/web/auth/reset-password',
+      /** Opened as a full-page navigation, not through axios */
+      googleRedirect: '/web/auth/google/redirect',
+      googleExchange: '/web/auth/google/exchange',
+    },
+    account: {
+      profile: '/web/account/profile', // 🔒 multipart
+      interests: '/web/account/interests', // 🔒
+      delete: '/web/account', // 🔒
+    },
   },
 } as const

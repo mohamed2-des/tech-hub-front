@@ -39,9 +39,11 @@ spacing:
 **North Star: "The story leads."** The user pinned Medium.com's visual style (2026-11-29). White page, near-black ink, hairline greys, pill controls, one serif voice for the brand and for reading, one sans for titles and UI. It replaces the earlier "Today's Edition" broadsheet world.
 
 ## Layout
-- Sticky white header (72px) closed by a 1px ink rule: serif wordmark at the start; a search icon (authored magnifier, 1.75 stroke), language, newsletter link and a black "create account" pill at the end. Wordmark and pill never wrap.
+- Sticky white header (72px) closed by a 1px ink rule: serif wordmark at the start; a search icon (authored magnifier, 1.75 stroke), language, newsletter link and and, for guests, a "sign in" text link + a black "create account" pill (signed-in readers get their avatar instead). Wordmark and pill never wrap.
 - Landing: a warm `#f7f4ed` hero (big serif line, tagline, black "start reading" pill) closed by an ink rule, then an 84rem container split into a 680px feed column and a 22rem sticky sidebar with a hairline start border. Below 1024px the sidebar stacks after the feed.
 - Article: a single 680px column.
+- Auth pages (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/welcome/interests`): one centred 26rem column — serif title, a one-line lead, then the form.
+- Account (`/account`): a 680px column of sections divided by hairlines (profile, language, interests, delete).
 - Search (`/search`): a single 680px column — title, a grey pill search field, then the result count and the language control over the story list.
 
 ## Components
@@ -51,6 +53,11 @@ spacing:
 - **Story row:** author line (round monogram avatar, author or source, · category), bold sans title, 2-line serif excerpt, then date · reading time (or "summary" for RSS items). A cover thumbnail sits at the end only when one exists. Rows are divided by `rule` hairlines.
 - **Sidebar:** team picks (featured articles) (small rows), recommended topics as grey pills (black when active, same filter as the tabs), and the newsletter card on a soft green panel with a rounded field and a black pill.
 - **Article prose (Markdown):** headings switch to the sans UI voice; lists, an ink-bar blockquote (italic only in English), tables that scroll inside the column. Code is always LTR in the platform monospace: inline code on a `pill` chip, blocks on `wash` with a hairline border and 6px radius, highlighted with a quiet light set (red keywords, navy strings, violet functions, blue literals, brown types, `ink-soft` comments), every token ≥4.5:1.
+- **Auth forms:** labels above pill fields (44px, hairline border, green focus ring, red border when invalid); passwords stay LTR with an eye toggle inside the pill. A full-width black pill submits; "Continue with Google" is a full-width outline pill with Google's own "G" mark, above an "or" hairline. One message panel per form: red tint for alerts, the newsletter green for confirmations.
+- **Reader avatar & menu:** the reader's picture, or their initial on an ink circle. It opens a small hairline panel (name + email, "your account", "sign out"); Escape and outside clicks close it.
+- **Unverified banner:** a `wash` band under the masthead with one line, an underlined "resend" action (60s countdown after use) and a dismiss ×; hidden for the session once dismissed.
+- **Interest pills:** the topic-pill look, toggling; followed sections turn black with a check.
+- **Destructive action:** a red-outline pill reveals an inline confirm form (password, or the email for Google-only accounts) with a solid red submit — no modal.
 - **Buttons:** black (`button`) pills; the secondary variant is a 1px ink outline pill.
 - **Avatars:** ink circle with "T" for the team; grey circle with the source's initial for RSS items.
 

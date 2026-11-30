@@ -15,7 +15,7 @@ From this project you drive **both** sides: the frontend here, and the backend W
 3. Inside a module the layering is exactly: Controller → Form Request → DTO → Service → Repository (`app/Models/`) → Resource → `responseSuccess`.
 4. **Never** run `migrate:fresh`, `db:wipe`, `schema:fresh`, or full `db:seed` unless the user asks in that prompt.
 
-5. Web routes live under **`/api/v1/web/...`** (decided by the user, 2026-11-29): a `Route::prefix('web')` group inside `v1` in `routes/api.php`. Existing Web modules: `Articles` (articles, featured, show by slug, article-categories) and `Newsletter` (subscribe). RSS import: `php artisan articles:import-rss [--sync]`, scheduled hourly in `routes/console.php`.
+5. Web routes live under **`/api/v1/web/...`** (decided by the user, 2026-11-29): a `Route::prefix('web')` group inside `v1` in `routes/api.php`. Existing Web modules: `Articles` (articles with category/lang/search filters, featured, show by slug, article-categories), `Newsletter` (subscribe), `Auth` (register, login, logout, me, email verify/resend, forgot/reset password, Google redirect/callback/exchange) and `Account` (profile + avatar, interests, delete). RSS import: `php artisan articles:import-rss [--sync]`, scheduled hourly in `routes/console.php`.
 
 ---
 
@@ -45,13 +45,13 @@ src/
 │   ├── services/*.service.ts  ← one object per domain, thin wrappers over client helpers
 │   └── index.ts          ← barrel
 ├── hooks/api/use*Api.ts  ← React Query hooks per domain (useQuery/useMutation)
-├── features/auth/        ← AuthContext, AuthProvider, guards (ProtectedRoute, GuestRoute)
+├── features/auth/        ← AuthContext, AuthProvider, guards (ProtectedRoute, GuestRoute), auth form ui, UserMenu, VerifyBanner
 ├── types/
 │   ├── api.ts            ← ApiResponse<T>, Pagination, Paginated<T>, LabeledValue, EmptyData
 │   ├── enums.ts          ← mirrors of backend app/Enums as `as const` objects
 │   ├── models.ts         ← backend Resource shapes
 │   └── payloads.ts       ← request bodies
-├── lib/                  ← env, locale (ar default, RTL), phone, storage, formData, queryClient
+├── lib/                  ← env, locale (ar default, RTL), storage, formData, queryClient
 ├── layouts/ · pages/ · routes/router.tsx
 ```
 
@@ -81,10 +81,12 @@ src/
 - 422 returns **only the first error** in `message` — no per-field `errors` object.
 - Every enum/status in a Resource is `{ id, name }` → type it as `LabeledValue`.
 - Enums: plain `as const` objects + derived type (no TS `enum`). Comment which backend enum it mirrors.
-- Phones: backend stores `5XXXXXXXX`; always send `normalizePhone()` from `lib/phone.ts`.
 - Multipart: use `toFormData()` (Laravel bracket conventions, booleans → 1/0).
 - Locale: `Accept-Language` is sent automatically; default `ar` (RTL). Backend `users.lang`: 1 = ar, 2 = en.
-- Auth: Sanctum Bearer token in localStorage (`tech_hub.token`); 401 clears it and fires `api:unauthorized`.
+- Auth (readers): email + password or Google. Register/login/Google exchange return `AuthSession { user, token, is_new }`; the Sanctum Bearer token (30 days) lives in localStorage (`tech_hub.token`); 401 clears it and fires `api:unauthorized`.
+- Google: a full-page link to `/api/v1/web/auth/google/redirect`; the API callback sends the browser to `/auth/google/callback?code=…` (single use, 60 s) and the page exchanges the code. The token never appears in a URL.
+- Email links land on the frontend: `/verify-email?id&hash&expires&signature` (posted back to the API) and `/reset-password?token&email`.
+- Unverified readers can sign in and read; interactions use the backend `verified` middleware (403 + message).
 
 ---
 

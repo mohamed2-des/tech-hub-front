@@ -2,7 +2,7 @@
  * Response shapes, one per backend API Resource (app/Domain/Core/** /Http/Resources).
  */
 import type { LabeledValue } from './api'
-import type { ArticleSource, LangValue, RoleType } from './enums'
+import type { ArticleSource, LangValue } from './enums'
 
 /* ----------------------------- Articles --------------------------- */
 
@@ -42,12 +42,6 @@ export interface ArticleDetails extends Article {
 
 /* ----------------------------- Shared ----------------------------- */
 
-/** CityResource */
-export interface City {
-  id: number
-  name: string
-}
-
 /** GET /static/social-links (MediaSettings): profile URL per network, empty when unset */
 export type SocialLinks = Record<string, string>
 
@@ -64,28 +58,29 @@ export interface Faq {
   order: number
 }
 
-/* ------------------------------ User ------------------------------ */
+/* ------------------------------ Reader ---------------------------- */
 
-/** UserResource */
+/** Web Auth UserResource — the signed-in reader */
 export interface User {
   id: number
-  name: string
-  city: City | null
-  email: string | null
-  phone: string
-  image: string | null
-  is_notify: 0 | 1 | boolean
-  lang: LangValue | null
+  /** null only for deleted readers */
+  name: string | null
+  email: string
+  email_verified: boolean
+  /** Uploaded picture (or the Google picture copied at sign-up); null = show the monogram */
+  avatar: string | null
+  lang: LangValue
+  /** false for Google-only accounts (no password until they set one through "forgot password") */
+  has_password: boolean
+  interests: ArticleCategory[]
+  created_at: string
 }
 
-/**
- * LoginResource — returned by login, register, profile and update-profile.
- * `user` is only filled for clients (type = 1); other types get `null`.
- * `token` is only present on login.
- */
-export interface AuthPayload {
-  user: User | null
-  type: RoleType
-  token: string | null
+/** AuthSessionResource — returned by register, login and the Google code exchange */
+export interface AuthSession {
+  user: User
+  /** Sanctum Bearer token (30 days) */
+  token: string
+  /** True right after the account was created: send the reader to pick interests */
+  is_new: boolean
 }
-

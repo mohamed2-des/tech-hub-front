@@ -1,19 +1,20 @@
 import { createContext, useContext } from 'react'
-import type { AuthPayload, RoleType, User } from '@/types'
+import type { AuthSession, User } from '@/types'
 
 export interface AuthContextValue {
   token: string | null
-  /** Filled for clients only (backend LoginResource returns user = null for other types). */
+  /** The signed-in reader; null for guests and while their profile first loads */
   user: User | null
-  userType: RoleType | null
   isAuthenticated: boolean
+  /** Interactions (likes, comments, bookmarks) need a confirmed email */
+  isVerified: boolean
   /** True while the profile is loading for an existing token. */
   isLoading: boolean
-  /** Store the session returned by login (token + user). */
-  setSession: (payload: AuthPayload) => void
+  /** Store a new session (register, login, Google exchange) and apply the reader's language. */
+  setSession: (session: AuthSession) => void
   /** Drop the local session without calling the API. */
   clearSession: () => void
-  /** Call /auth/logout, then drop the local session. */
+  /** Call /web/auth/logout, then drop the local session. */
   logout: () => Promise<void>
 }
 

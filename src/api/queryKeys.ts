@@ -6,11 +6,8 @@ import type { ArticlesQuery } from '@/types'
  */
 export const queryKeys = {
   auth: {
-    profile: ['auth', 'profile'] as const,
-    canDeleteAccount: ['auth', 'can-delete-account'] as const,
-  },
-  shared: {
-    cities: ['shared', 'cities'] as const,
+    /** The signed-in reader (GET /web/auth/me) */
+    me: ['auth', 'me'] as const,
   },
   static: {
     privacy: ['static', 'privacy'] as const,

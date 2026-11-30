@@ -1,11 +1,6 @@
-import type { City, ContactUsPayload, EmptyData, Faq, SocialLinks, StaticContent } from '@/types'
+import type { ContactUsPayload, EmptyData, Faq, SocialLinks, StaticContent } from '@/types'
 import { get, post } from '../client'
 import { endpoints } from '../endpoints'
-
-/** Public lookup data — no auth needed. */
-export const sharedService = {
-  getCities: () => get<City[]>(endpoints.shared.cities),
-}
 
 /** Static pages & support — no auth needed. Content comes in the request locale. */
 export const staticService = {

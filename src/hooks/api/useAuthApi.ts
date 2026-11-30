@@ -1,20 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/api/queryKeys'
 import { authService } from '@/api/services/auth.service'
 import { useAuth } from '@/features/auth/AuthContext'
-import type {
-  CheckPhonePayload,
-  LoginPayload,
-  RegisterPayload,
-  TechnicalRegisterPayload,
-  UpdateLocationPayload,
-  UpdateProfilePayload,
-} from '@/types'
+import type { ForgotPasswordPayload, LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailParams } from '@/types'
 
-export const useCheckPhone = () =>
-  useMutation({ mutationFn: (payload: CheckPhonePayload) => authService.checkPhone(payload) })
-
-/** On success the token + user are stored automatically. */
+/** On success the token + reader are stored and the reader's language applied. */
 export function useLogin() {
   const { setSession } = useAuth()
   return useMutation({
@@ -23,47 +13,42 @@ export function useLogin() {
   })
 }
 
-/** Register sends an OTP; follow up with `useLogin`. */
-export const useRegister = () =>
-  useMutation({ mutationFn: (payload: RegisterPayload) => authService.register(payload) })
-
-export const useTechnicalRegister = () =>
-  useMutation({
-    mutationFn: (payload: TechnicalRegisterPayload) => authService.technicalRegister(payload),
+/** Creates the account and signs the reader in; a confirmation email is on its way. */
+export function useRegister() {
+  const { setSession } = useAuth()
+  return useMutation({
+    mutationFn: (payload: RegisterPayload) => authService.register(payload),
+    onSuccess: (res) => setSession(res.data),
   })
+}
+
+/** Trades the one-time code from the Google callback for a session. */
+export function useGoogleExchange() {
+  const { setSession } = useAuth()
+  return useMutation({
+    mutationFn: (code: string) => authService.googleExchange(code),
+    onSuccess: (res) => setSession(res.data),
+  })
+}
 
 export function useLogout() {
   const { logout } = useAuth()
   return useMutation({ mutationFn: logout })
 }
 
-export function useUpdateProfile() {
+/** Works signed in or not; a signed-in reader's profile is refreshed to show the confirmed state. */
+export function useVerifyEmail() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (payload: UpdateProfilePayload) => authService.updateProfile(payload),
-    onSuccess: (res) => queryClient.setQueryData(queryKeys.auth.profile, res.data),
+    mutationFn: (params: VerifyEmailParams) => authService.verifyEmail(params),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.auth.me }),
   })
 }
 
-export function useUpdateLocation() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (payload: UpdateLocationPayload) => authService.updateLocation(payload),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.auth.profile }),
-  })
-}
+export const useResendVerification = () => useMutation({ mutationFn: () => authService.resendVerification() })
 
-export const useCanDeleteAccount = (enabled = true) =>
-  useQuery({
-    queryKey: queryKeys.auth.canDeleteAccount,
-    queryFn: async () => (await authService.checkDeleteAccount()).data.can_delete,
-    enabled,
-  })
+export const useForgotPassword = () =>
+  useMutation({ mutationFn: (payload: ForgotPasswordPayload) => authService.forgotPassword(payload) })
 
-export function useDeleteAccount() {
-  const { clearSession } = useAuth()
-  return useMutation({
-    mutationFn: () => authService.deleteAccount(),
-    onSuccess: clearSession,
-  })
-}
+export const useResetPassword = () =>
+  useMutation({ mutationFn: (payload: ResetPasswordPayload) => authService.resetPassword(payload) })

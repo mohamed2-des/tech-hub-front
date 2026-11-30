@@ -3,17 +3,20 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { UNAUTHORIZED_EVENT } from '@/api/client'
 import { queryKeys } from '@/api/queryKeys'
 import { authService } from '@/api/services/auth.service'
+import { useLocale } from '@/features/locale/LocaleContext'
+import { langToLocale } from '@/lib/locale'
 import { tokenStorage } from '@/lib/storage'
-import type { AuthPayload } from '@/types'
+import type { AuthSession } from '@/types'
 import { AuthContext, type AuthContextValue } from './AuthContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
+  const { locale, setLocale } = useLocale()
   const [token, setToken] = useState<string | null>(() => tokenStorage.get())
 
-  const profileQuery = useQuery({
-    queryKey: queryKeys.auth.profile,
-    queryFn: async () => (await authService.getProfile()).data,
+  const meQuery = useQuery({
+    queryKey: queryKeys.auth.me,
+    queryFn: async () => (await authService.me()).data,
     enabled: !!token,
     staleTime: 5 * 60_000,
   })
@@ -21,18 +24,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clearSession = useCallback(() => {
     tokenStorage.clear()
     setToken(null)
-    queryClient.clear()
+    queryClient.removeQueries({ queryKey: queryKeys.auth.me })
   }, [queryClient])
 
   const setSession = useCallback(
-    (payload: AuthPayload) => {
-      if (payload.token) {
-        tokenStorage.set(payload.token)
-        setToken(payload.token)
-      }
-      queryClient.setQueryData(queryKeys.auth.profile, payload)
+    (session: AuthSession) => {
+      tokenStorage.set(session.token)
+      setToken(session.token)
+      queryClient.setQueryData(queryKeys.auth.me, session.user)
+      // A reader's saved language wins when they sign in
+      const preferred = langToLocale(session.user.lang)
+      if (preferred !== locale) setLocale(preferred)
     },
-    [queryClient],
+    [queryClient, locale, setLocale],
   )
 
   const logout = useCallback(async () => {
@@ -49,19 +53,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, clearSession)
   }, [clearSession])
 
-  const value = useMemo<AuthContextValue>(
-    () => ({
+  const value = useMemo<AuthContextValue>(() => {
+    const user = token ? (meQuery.data ?? null) : null
+    return {
       token,
-      user: profileQuery.data?.user ?? null,
-      userType: profileQuery.data?.type ?? null,
+      user,
       isAuthenticated: !!token,
-      isLoading: !!token && profileQuery.isPending,
+      isVerified: !!user?.email_verified,
+      isLoading: !!token && meQuery.isPending,
       setSession,
       clearSession,
       logout,
-    }),
-    [token, profileQuery.data, profileQuery.isPending, setSession, clearSession, logout],
-  )
+    }
+  }, [token, meQuery.data, meQuery.isPending, setSession, clearSession, logout])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

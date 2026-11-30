@@ -1,56 +1,37 @@
-import { normalizePhone } from '@/lib/phone'
-import { toFormData } from '@/lib/formData'
-import type { AuthPayload, EmptyData } from '@/types'
+import { env } from '@/lib/env'
 import type {
-  CheckPhonePayload,
+  AuthSession,
+  EmptyData,
+  ForgotPasswordPayload,
   LoginPayload,
   RegisterPayload,
-  TechnicalRegisterPayload,
-  UpdateLocationPayload,
-  UpdateProfilePayload,
-} from '@/types/payloads'
+  ResetPasswordPayload,
+  User,
+  VerifyEmailParams,
+} from '@/types'
 import { get, post } from '../client'
 import { endpoints } from '../endpoints'
 
-const e = endpoints.auth
+const e = endpoints.web.auth
 
 /**
- * Login flow (OTP by phone):
- *  1. checkPhone(phone) → { exists }. If it exists the backend generates an OTP.
- *  2. login({ phone, otp }) → AuthPayload with `token`.
- *  New users: register(...) → then login with the OTP.
+ * Reader auth (app/Domain/Web/Auth). Register, login and the Google exchange return an
+ * AuthSession (user + Bearer token); AuthProvider stores it.
  */
 export const authService = {
-  checkPhone: (payload: CheckPhonePayload) =>
-    post<{ exists: boolean }>(e.checkPhone, { phone: normalizePhone(payload.phone) }),
-
-  login: (payload: LoginPayload) =>
-    post<AuthPayload>(e.login, { ...payload, phone: normalizePhone(payload.phone) }),
-
-  register: (payload: RegisterPayload) =>
-    post<AuthPayload>(e.register, { ...payload, phone: normalizePhone(payload.phone) }),
-
-  /** Multipart. Account is created inactive and waits for admin approval (no token). */
-  technicalRegister: (payload: TechnicalRegisterPayload) =>
-    post<EmptyData>(
-      e.technicalRegister,
-      toFormData({ ...payload, phone: normalizePhone(payload.phone) }),
-    ),
-
-  getProfile: () => get<AuthPayload>(e.profile),
-
-  /** Multipart (supports `image`). */
-  updateProfile: (payload: UpdateProfilePayload) =>
-    post<AuthPayload>(
-      e.updateProfile,
-      toFormData(payload.phone ? { ...payload, phone: normalizePhone(payload.phone) } : payload),
-    ),
-
-  updateLocation: (payload: UpdateLocationPayload) => post<null>(e.updateLocation, payload),
-
+  register: (payload: RegisterPayload) => post<AuthSession>(e.register, { ...payload, email: payload.email.trim() }),
+  login: (payload: LoginPayload) => post<AuthSession>(e.login, { ...payload, email: payload.email.trim() }),
   logout: () => post<EmptyData>(e.logout),
+  me: () => get<User>(e.me),
 
-  checkDeleteAccount: () => get<{ can_delete: boolean }>(e.checkDeleteAccount),
+  verifyEmail: ({ id, hash, expires, signature }: VerifyEmailParams) =>
+    post<EmptyData>(e.verifyEmail(id, hash), undefined, { params: { expires, signature } }),
+  resendVerification: () => post<EmptyData>(e.resendVerification),
 
-  deleteAccount: () => post<EmptyData>(e.deleteAccount),
+  forgotPassword: (payload: ForgotPasswordPayload) => post<EmptyData>(e.forgotPassword, { email: payload.email.trim() }),
+  resetPassword: (payload: ResetPasswordPayload) => post<EmptyData>(e.resetPassword, payload),
+
+  /** Full URL for the "Continue with Google" navigation (the backend redirects to Google). */
+  googleRedirectUrl: () => `${env.apiUrl}${e.googleRedirect}`,
+  googleExchange: (code: string) => post<AuthSession>(e.googleExchange, { code }),
 }

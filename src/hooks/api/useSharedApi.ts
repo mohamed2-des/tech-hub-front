@@ -1,17 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@/api/queryKeys'
-import { sharedService, staticService } from '@/api/services/shared.service'
+import { staticService } from '@/api/services/shared.service'
 import type { ContactUsPayload } from '@/types'
 
 /** Lookup data rarely changes — cache it for a long time. */
 const LOOKUP_STALE_TIME = 60 * 60_000
-
-export const useCities = () =>
-  useQuery({
-    queryKey: queryKeys.shared.cities,
-    queryFn: async () => (await sharedService.getCities()).data,
-    staleTime: LOOKUP_STALE_TIME,
-  })
 
 /* ----------------------------- Static ----------------------------- */
 
