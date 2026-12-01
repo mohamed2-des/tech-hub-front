@@ -1,7 +1,7 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@/api/queryKeys'
 import { articlesService, newsletterService } from '@/api/services/web.service'
-import type { ArticlesQuery, SubscribeNewsletterPayload } from '@/types'
+import type { Article, ArticlesQuery, Paginated, SubscribeNewsletterPayload } from '@/types'
 
 export const useArticles = (params?: ArticlesQuery) =>
   useQuery({
@@ -19,12 +19,24 @@ export const useInfiniteArticles = (params: Omit<ArticlesQuery, 'page'> = {}, en
     queryKey: queryKeys.articles.infinite(params),
     queryFn: ({ pageParam }) => articlesService.list({ ...params, page: pageParam }),
     initialPageParam: 1,
-    getNextPageParam: (last) => {
-      const p = last.pagination
-      return p && p.current_page < p.last_page ? p.current_page + 1 : undefined
-    },
+    getNextPageParam: nextPage,
     enabled,
   })
+
+/** 🔒 The "For you" feed, with the same "load more" paging. */
+export const useInfiniteForYou = (params: Omit<ArticlesQuery, 'page' | 'category' | 'search'> = {}, enabled = true) =>
+  useInfiniteQuery({
+    queryKey: queryKeys.articles.forYou(params),
+    queryFn: ({ pageParam }) => articlesService.forYou({ ...params, page: pageParam }),
+    initialPageParam: 1,
+    getNextPageParam: nextPage,
+    enabled,
+  })
+
+function nextPage(last: Paginated<Article>) {
+  const p = last.pagination
+  return p && p.current_page < p.last_page ? p.current_page + 1 : undefined
+}
 
 export const useFeaturedArticles = () =>
   useQuery({

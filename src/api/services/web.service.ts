@@ -14,6 +14,8 @@ const e = endpoints.web
 /** Public content of the web frontend (app/Domain/Web). */
 export const articlesService = {
   list: (params?: ArticlesQuery) => getPaginated<Article>(e.articles, { params }),
+  /** 🔒 Articles from the reader's followed categories (only `lang`, `page`, `per_page` apply). */
+  forYou: (params?: ArticlesQuery) => getPaginated<Article>(e.forYouArticles, { params }),
   featured: () => get<Article[]>(e.featuredArticles),
   show: (slug: string) => get<ArticleDetails>(e.article(slug)),
   categories: () => get<ArticleCategory[]>(e.articleCategories),

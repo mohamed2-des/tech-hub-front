@@ -25,6 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     tokenStorage.clear()
     setToken(null)
     queryClient.removeQueries({ queryKey: queryKeys.auth.me })
+    queryClient.removeQueries({ queryKey: queryKeys.articles.forYouAll })
   }, [queryClient])
 
   const setSession = useCallback(

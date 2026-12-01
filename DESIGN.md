@@ -47,7 +47,8 @@ spacing:
 - Search (`/search`): a single 680px column — title, a grey pill search field, then the result count and the language control over the story list.
 
 ## Components
-- **Feed tabs:** a sticky row of text buttons over a hairline; the active tab gets a 1px ink underline. They filter by category. The language control sits at the end of the same bar.
+- **Feed tabs:** a sticky row of text buttons over a hairline; the active tab gets a 1px ink underline. Order: **For you · All · categories** (Medium's order). Signed-in readers who follow sections open on For you, everyone else on All. The language control sits at the end of the same bar.
+- **For you invitations:** when the tab cannot list stories, a serif line + one grey sentence + a black pill take the list's place — for guests "create account" (with a "sign in" text link), for readers without interests "pick sections". No card or panel background.
 - **Language control:** a grey pill holding three options (all languages · العربية · English, each name in its own language); the active one is a white pill. Filters live in the URL (`?category=&lang=&q=`).
 - **Load more:** a secondary outline pill centred under the list; it reads "loading…" while fetching and disappears on the last page. Loading uses skeleton rows in the story-row rhythm (pulse only when motion is allowed); errors offer a retry outline pill.
 - **Story row:** author line (round monogram avatar, author or source, · category), bold sans title, 2-line serif excerpt, then date · reading time (or "summary" for RSS items). A cover thumbnail sits at the end only when one exists. Rows are divided by `rule` hairlines.

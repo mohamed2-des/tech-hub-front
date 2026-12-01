@@ -15,6 +15,7 @@ export const endpoints = {
   web: {
     articles: '/web/articles',
     featuredArticles: '/web/articles/featured',
+    forYouArticles: '/web/articles/for-you', // 🔒 the reader's followed categories
     article: (slug: string) => `/web/articles/${slug}`,
     articleCategories: '/web/article-categories',
     subscribeNewsletter: '/web/newsletter/subscribe',

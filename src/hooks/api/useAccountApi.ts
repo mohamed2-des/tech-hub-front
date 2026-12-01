@@ -17,7 +17,10 @@ export function useUpdateInterests() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: UpdateInterestsPayload) => accountService.updateInterests(payload),
-    onSuccess: (res) => queryClient.setQueryData(queryKeys.auth.me, res.data),
+    onSuccess: (res) => {
+      queryClient.setQueryData(queryKeys.auth.me, res.data)
+      queryClient.invalidateQueries({ queryKey: queryKeys.articles.forYouAll })
+    },
   })
 }
 

@@ -21,6 +21,9 @@ export const queryKeys = {
     list: (params?: ArticlesQuery) => ['articles', 'list', params ?? {}] as const,
     /** "Load more" feeds: pages are appended, so they live apart from single-page lists */
     infinite: (params?: Omit<ArticlesQuery, 'page'>) => ['articles', 'infinite', params ?? {}] as const,
+    /** The signed-in reader's "For you" feed; invalidated when their interests change */
+    forYou: (params?: Omit<ArticlesQuery, 'page'>) => ['articles', 'for-you', params ?? {}] as const,
+    forYouAll: ['articles', 'for-you'] as const,
     featured: ['articles', 'featured'] as const,
     detail: (slug: string) => ['articles', 'detail', slug] as const,
     categories: ['articles', 'categories'] as const,
