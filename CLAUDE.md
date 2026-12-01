@@ -15,7 +15,7 @@ From this project you drive **both** sides: the frontend here, and the backend W
 3. Inside a module the layering is exactly: Controller → Form Request → DTO → Service → Repository (`app/Models/`) → Resource → `responseSuccess`.
 4. **Never** run `migrate:fresh`, `db:wipe`, `schema:fresh`, or full `db:seed` unless the user asks in that prompt.
 
-5. Web routes live under **`/api/v1/web/...`** (decided by the user, 2026-11-29): a `Route::prefix('web')` group inside `v1` in `routes/api.php`. Existing Web modules: `Articles` (articles with category/lang/search filters, featured, show by slug, article-categories), `Newsletter` (subscribe), `Auth` (register, login, logout, me, email verify/resend, forgot/reset password, Google redirect/callback/exchange) and `Account` (profile + avatar, interests, delete). RSS import: `php artisan articles:import-rss [--sync]`, scheduled hourly in `routes/console.php`.
+5. Web routes live under **`/api/v1/web/...`** (decided by the user, 2026-11-29): a `Route::prefix('web')` group inside `v1` in `routes/api.php`. Existing Web modules: `Articles` (articles with category/lang/search filters, featured, show by slug, article-categories), `Newsletter` (subscribe), `Auth` (register, login, logout, me, email verify/resend, forgot/reset password, Google redirect/callback/exchange) and `Account` (profile + avatar, interests, delete), `Engagement` (like/bookmark an article, `GET /web/library`), `Comments` (list/create/edit/delete, one level of replies, report) and `Share` (`GET /s/{slug}` in `routes/web.php`: Open Graph page for link previews, redirects to the frontend; the Vite dev server proxies `/s/`). RSS import: `php artisan articles:import-rss [--sync]`, scheduled hourly in `routes/console.php`.
 
 ---
 
@@ -86,7 +86,8 @@ src/
 - Auth (readers): email + password or Google. Register/login/Google exchange return `AuthSession { user, token, is_new }`; the Sanctum Bearer token (30 days) lives in localStorage (`tech_hub.token`); 401 clears it and fires `api:unauthorized`.
 - Google: a full-page link to `/api/v1/web/auth/google/redirect`; the API callback sends the browser to `/auth/google/callback?code=…` (single use, 60 s) and the page exchanges the code. The token never appears in a URL.
 - Email links land on the frontend: `/verify-email?id&hash&expires&signature` (posted back to the API) and `/reset-password?token&email`.
-- Unverified readers can sign in and read; interactions use the backend `verified` middleware (403 + message).
+- Unverified readers can sign in and read; interactions use the backend `verified` middleware (403 + message) and `active` (suspended readers: 403). Suspending a reader revokes their tokens.
+- `ArticleDetails.viewer` is `{ liked, bookmarked }` for a signed-in reader (the article route reads the optional Bearer token) and `null` for guests. Like/bookmark hooks update the article cache optimistically and roll back on error.
 
 ---
 

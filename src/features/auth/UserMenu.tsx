@@ -52,6 +52,9 @@ export function UserMenu({ user }: { user: User }) {
               {user.email}
             </p>
           </div>
+          <Link to="/library" onClick={() => setOpen(false)} className="block px-4 py-2.5 transition-colors hover:bg-wash">
+            {t('menu.library')}
+          </Link>
           <Link to="/account" onClick={() => setOpen(false)} className="block px-4 py-2.5 transition-colors hover:bg-wash">
             {t('menu.account')}
           </Link>

@@ -59,6 +59,11 @@ spacing:
 - **Unverified banner:** a `wash` band under the masthead with one line, an underlined "resend" action (60s countdown after use) and a dismiss ×; hidden for the session once dismissed.
 - **Interest pills:** the topic-pill look, toggling; followed sections turn black with a check.
 - **Destructive action:** a red-outline pill reveals an inline confirm form (password, or the email for Google-only accounts) with a solid red submit — no modal.
+- **Article action bar:** between two `rule` hairlines, under the byline and again at the article's end — heart + count and comment bubble + count on the start side, save mark and share on the end side. Icons are authored (1.75 stroke), `ink-soft` at rest, `ink` (filled) when liked/saved. Counts hide at 0. Guests are sent to sign in; unconfirmed readers get one grey line instead of the action.
+- **Share:** the system share sheet on touch devices; elsewhere a small hairline panel (copy link → "copied", X, LinkedIn, WhatsApp, Telegram). Shared links use `/s/{slug}`, the API's Open Graph page.
+- **Comments:** heading with the count, then the composer (a 6px-radius textarea + small black pill) or, for guests / unconfirmed readers, one line on `wash`. Each comment: reader avatar, name, relative time, "edited"; serif body with line breaks kept and `dir="auto"`; text actions (reply · edit · delete · report). Replies are indented once behind a hairline on the start side. Deleting asks inline on a pale-red strip; reporting opens an inline hairline form (reason radios + optional note) and ends with a green thank-you. No modals.
+- **Story rows:** the meta line adds a small heart and bubble with counts when above 0.
+- **My Library (`/library`):** the story list with a filled save mark at the end of each row to remove it.
 - **Buttons:** black (`button`) pills; the secondary variant is a 1px ink outline pill.
 - **Avatars:** ink circle with "T" for the team; grey circle with the source's initial for RSS items.
 

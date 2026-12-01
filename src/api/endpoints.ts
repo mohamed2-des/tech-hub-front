@@ -18,6 +18,12 @@ export const endpoints = {
     forYouArticles: '/web/articles/for-you', // 🔒 the reader's followed categories
     article: (slug: string) => `/web/articles/${slug}`,
     articleCategories: '/web/article-categories',
+    like: (slug: string) => `/web/articles/${slug}/like`, // 🔒 verified — POST likes, DELETE unlikes
+    bookmark: (slug: string) => `/web/articles/${slug}/bookmark`, // 🔒 verified — POST saves, DELETE removes
+    library: '/web/library', // 🔒 the reader's saved articles
+    comments: (slug: string) => `/web/articles/${slug}/comments`, // GET public, POST 🔒 verified
+    comment: (id: number) => `/web/comments/${id}`, // 🔒 verified — PATCH / DELETE own comment
+    reportComment: (id: number) => `/web/comments/${id}/report`, // 🔒 verified
     subscribeNewsletter: '/web/newsletter/subscribe',
     auth: {
       register: '/web/auth/register',

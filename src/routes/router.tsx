@@ -11,6 +11,7 @@ import ResetPasswordPage from '@/pages/auth/ResetPasswordPage'
 import VerifyEmailPage from '@/pages/auth/VerifyEmailPage'
 import WelcomeInterestsPage from '@/pages/auth/WelcomeInterestsPage'
 import LandingPage from '@/pages/LandingPage'
+import LibraryPage from '@/pages/LibraryPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import SearchPage from '@/pages/SearchPage'
 
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
         children: [
           { path: 'welcome/interests', element: <WelcomeInterestsPage /> },
           { path: 'account', element: <AccountPage /> },
+          { path: 'library', element: <LibraryPage /> },
         ],
       },
 

@@ -28,4 +28,12 @@ export const queryKeys = {
     detail: (slug: string) => ['articles', 'detail', slug] as const,
     categories: ['articles', 'categories'] as const,
   },
+  /** The reader's saved articles (My Library) */
+  library: {
+    all: ['library'] as const,
+  },
+  comments: {
+    all: ['comments'] as const,
+    list: (slug: string) => ['comments', slug] as const,
+  },
 } as const

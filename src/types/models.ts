@@ -32,12 +32,53 @@ export interface Article {
   /** Language the article is written in (RSS items are usually English) */
   lang: LangValue
   published_at: string
+  /** Hidden in the UI while 0 */
+  likes_count: number
+  /** Comments + replies, deleted ones excluded */
+  comments_count: number
 }
 
 /** Web ArticleDetailsResource */
 export interface ArticleDetails extends Article {
-  /** Full HTML/text body; null for RSS items (summary + link only) */
+  /** Markdown body; null for RSS items (summary + link only) */
   body: string | null
+  /** The signed-in reader's own state; null for guests */
+  viewer: ArticleViewerState | null
+}
+
+export interface ArticleViewerState {
+  liked: boolean
+  bookmarked: boolean
+}
+
+/** POST/DELETE /web/articles/{slug}/like */
+export interface LikeState {
+  liked: boolean
+  likes_count: number
+}
+
+/** POST/DELETE /web/articles/{slug}/bookmark */
+export interface BookmarkState {
+  bookmarked: boolean
+}
+
+/* ----------------------------- Comments --------------------------- */
+
+/** Web CommentResource. A deleted comment kept for its replies has no body and no author. */
+export interface Comment {
+  id: number
+  parent_id: number | null
+  body: string | null
+  is_deleted: boolean
+  /** name/avatar are null for a reader who deleted their account */
+  author: { id: number | null; name: string | null; avatar: string | null } | null
+  edited: boolean
+  created_at: string
+  /** What the signed-in viewer may do */
+  can: { edit: boolean; delete: boolean; report: boolean }
+  /** Top-level comments only */
+  replies_count?: number
+  replies?: Comment[]
 }
 
 /* ----------------------------- Shared ----------------------------- */

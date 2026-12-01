@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { textLangProps } from '@/features/landing/format'
 import { AuthorLine, StoryMeta } from '@/features/landing/parts'
 import type { Article } from '@/types/models'
 
 /** One story in a list: author line, bold title, two-line serif excerpt, meta, optional cover. */
-export function StoryRow({ article }: { article: Article }) {
+/** `action` sits at the end of the meta line (the library uses it for "remove"). */
+export function StoryRow({ article, action }: { article: Article; action?: ReactNode }) {
   const href = `/articles/${article.slug}`
   return (
     <article className="py-8">
@@ -24,8 +26,9 @@ export function StoryRow({ article }: { article: Article }) {
           </Link>
         )}
       </div>
-      <div className="mt-4">
-        <StoryMeta article={article} />
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <StoryMeta article={article} withCounts />
+        {action}
       </div>
     </article>
   )

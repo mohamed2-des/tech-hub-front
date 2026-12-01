@@ -16,3 +16,13 @@ export const ArticleSource = {
   RSS: 2,
 } as const
 export type ArticleSource = (typeof ArticleSource)[keyof typeof ArticleSource]
+
+/** App\Enums\Comment\CommentReportReasonEnum — why a reader reports a comment */
+export const CommentReportReason = {
+  SPAM: 1,
+  ABUSE: 2,
+  INAPPROPRIATE: 3,
+  MISLEADING: 4,
+  OTHER: 5,
+} as const
+export type CommentReportReason = (typeof CommentReportReason)[keyof typeof CommentReportReason]

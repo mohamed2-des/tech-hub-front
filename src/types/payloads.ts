@@ -1,7 +1,7 @@
 /**
  * Request bodies, one per backend Form Request (app/Domain/{Web,Core}/** /Http/Requests).
  */
-import type { LangValue } from './enums'
+import type { CommentReportReason, LangValue } from './enums'
 
 /* --------------------------- Web: auth ---------------------------- */
 
@@ -91,4 +91,18 @@ export interface ArticlesQuery {
 /** POST /web/newsletter/subscribe */
 export interface SubscribeNewsletterPayload {
   email: string
+}
+
+/* -------------------------- Web: comments -------------------------- */
+
+/** POST /web/articles/{slug}/comments (parent_id for a reply) and PATCH /web/comments/{id} */
+export interface CommentPayload {
+  body: string
+  parent_id?: number | null
+}
+
+/** POST /web/comments/{id}/report */
+export interface ReportCommentPayload {
+  reason: CommentReportReason
+  note?: string
 }

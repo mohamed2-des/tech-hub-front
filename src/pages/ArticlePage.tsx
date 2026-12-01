@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ApiError } from '@/api/errors'
+import { ArticleActions } from '@/features/article/ArticleActions'
+import { CommentsSection } from '@/features/comments/CommentsSection'
 import { textLangProps } from '@/features/landing/format'
 import { ArrowIcon, Avatar, StoryMeta, useAuthorName } from '@/features/landing/parts'
 import { useLocale } from '@/features/locale/LocaleContext'
@@ -75,7 +77,9 @@ function ArticleView({ article }: { article: ArticleDetails }) {
         </div>
       </div>
 
-      <div className="mt-8 border-t border-rule-strong" />
+      <div className="mt-8">
+        <ArticleActions article={article} />
+      </div>
 
       <div {...textLangProps(article)} className="prose-read mt-10">
         {article.body ? (
@@ -100,6 +104,13 @@ function ArticleView({ article }: { article: ArticleDetails }) {
           )}
         </p>
       )}
+
+      {/* The same actions again once the reader reaches the end */}
+      <div className="mt-12">
+        <ArticleActions article={article} />
+      </div>
+
+      <CommentsSection slug={article.slug} count={article.comments_count} />
 
       <Link
         to="/"

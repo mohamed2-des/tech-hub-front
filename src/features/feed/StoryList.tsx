@@ -1,17 +1,21 @@
 import { useLocale } from '@/features/locale/LocaleContext'
+import type { ReactNode } from 'react'
 import type { useInfiniteArticles } from '@/hooks/api/useWebApi'
+import type { Article } from '@/types/models'
 import { StoryRow, StoryRowSkeleton } from './StoryRow'
 
 interface StoryListProps {
   query: ReturnType<typeof useInfiniteArticles>
   /** Shown when the request succeeds with no articles */
   empty: string
+  /** Optional control at the end of each row */
+  rowAction?: (article: Article) => ReactNode
 }
 
 const SKELETON_ROWS = 4
 
 /** The hairline-divided story list with its loading, empty and error states and a "show more" button. */
-export function StoryList({ query, empty }: StoryListProps) {
+export function StoryList({ query, empty, rowAction }: StoryListProps) {
   const { t } = useLocale()
   const articles = query.data?.pages.flatMap((page) => page.items) ?? []
 
@@ -51,7 +55,7 @@ export function StoryList({ query, empty }: StoryListProps) {
       <ul aria-busy={query.isFetching}>
         {articles.map((article) => (
           <li key={article.id} className="border-b border-rule last:border-b-0">
-            <StoryRow article={article} />
+            <StoryRow article={article} action={rowAction?.(article)} />
           </li>
         ))}
       </ul>

@@ -1,3 +1,4 @@
+import { CommentIcon, HeartIcon } from '@/features/article/icons'
 import { useLocale } from '@/features/locale/LocaleContext'
 import { ArticleSource } from '@/types/enums'
 import type { Article } from '@/types/models'
@@ -102,12 +103,13 @@ export function AuthorLine({ article }: { article: Article }) {
 }
 
 /** Date · reading time (or "summary" for imported items that only carry an excerpt). */
-export function StoryMeta({ article }: { article: Article }) {
+export function StoryMeta({ article, withCounts = false }: { article: Article; withCounts?: boolean }) {
   const { t, locale } = useLocale()
   const parts = [
     formatDate(article.published_at, locale),
     article.reading_minutes ? formatReadingTime(article.reading_minutes, locale) : isTeam(article) ? null : t('summaryOnly'),
   ].filter(Boolean)
+  const number = (n: number) => new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en').format(n)
 
   return (
     <p className="tabular flex flex-wrap items-center gap-x-2 text-[0.8125rem] text-ink-soft">
@@ -117,6 +119,19 @@ export function StoryMeta({ article }: { article: Article }) {
           {part}
         </span>
       ))}
+      {/* Story rows show engagement once there is some; zero stays silent */}
+      {withCounts && article.likes_count > 0 && (
+        <span className="ms-2 flex items-center gap-1" aria-label={`${t('actions.like')}: ${number(article.likes_count)}`}>
+          <HeartIcon className="h-3.5 w-3.5" />
+          {number(article.likes_count)}
+        </span>
+      )}
+      {withCounts && article.comments_count > 0 && (
+        <span className="ms-2 flex items-center gap-1" aria-label={`${t('actions.comments')}: ${number(article.comments_count)}`}>
+          <CommentIcon className="h-3.5 w-3.5" />
+          {number(article.comments_count)}
+        </span>
+      )}
     </p>
   )
 }

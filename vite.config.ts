@@ -23,6 +23,11 @@ export default defineConfig(({ mode }) => {
               target: env.VITE_PROXY_TARGET,
               changeOrigin: true,
             },
+            // Shared article links (/s/{slug}): the API's Open Graph page for link previews
+            '/s/': {
+              target: env.VITE_PROXY_TARGET,
+              changeOrigin: true,
+            },
           }
         : undefined,
     },
