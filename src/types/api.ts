@@ -40,4 +40,6 @@ export type EmptyData = Record<string, never>
 /** Common query string params for paginated endpoints. */
 export interface PageParams {
   page?: number
+  /** Items per page (the API caps it at 50) */
+  per_page?: number
 }

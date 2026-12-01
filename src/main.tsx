@@ -14,9 +14,13 @@ import '@fontsource/noto-naskh-arabic/latin-700.css'
 import './index.css'
 import App from './App.tsx'
 import { applyLocale, getLocale } from '@/lib/locale'
+import { registerSW } from 'virtual:pwa-register'
 
 // Sets <html lang/dir> before the first render
 applyLocale(getLocale())
+
+// Service worker (production build only): offline app shell; new versions activate on their own
+registerSW({ immediate: true })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

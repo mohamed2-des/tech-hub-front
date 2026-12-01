@@ -1,4 +1,6 @@
 import { useLocale } from '@/features/locale/LocaleContext'
+import { OfflineNotice } from '@/features/offline/OfflineBand'
+import { useOnlineStatus } from '@/features/offline/useOnlineStatus'
 import type { ReactNode } from 'react'
 import type { useInfiniteArticles } from '@/hooks/api/useWebApi'
 import type { Article } from '@/types/models'
@@ -17,7 +19,13 @@ const SKELETON_ROWS = 4
 /** The hairline-divided story list with its loading, empty and error states and a "show more" button. */
 export function StoryList({ query, empty, rowAction }: StoryListProps) {
   const { t } = useLocale()
+  const online = useOnlineStatus()
   const articles = query.data?.pages.flatMap((page) => page.items) ?? []
+
+  // Offline, requests wait (paused) instead of failing: say so rather than show skeletons forever
+  if ((!online || query.fetchStatus === 'paused') && articles.length === 0) {
+    return <OfflineNotice message={t('offline.feed')} />
+  }
 
   if (query.isPending) {
     return (

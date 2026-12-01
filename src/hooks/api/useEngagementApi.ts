@@ -1,6 +1,8 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/api/queryKeys'
 import { engagementService } from '@/api/services/engagement.service'
+import { useAuth } from '@/features/auth/AuthContext'
+import { scheduleLibrarySync } from '@/lib/offline/savedArticles'
 import type { ArticleDetails } from '@/types'
 
 type Snapshot = { previous: ArticleDetails | undefined }
@@ -43,6 +45,7 @@ export function useToggleLike(slug: string) {
 /** Save / unsave the open article to My Library, with the same instant feedback. */
 export function useToggleBookmark(slug: string) {
   const queryClient = useQueryClient()
+  const { user } = useAuth()
   const key = queryKeys.articles.detail(slug)
 
   return useMutation({
@@ -58,7 +61,11 @@ export function useToggleBookmark(slug: string) {
     onError: (_error, _save, snapshot) => {
       if (snapshot?.previous) queryClient.setQueryData(key, snapshot.previous)
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.library.all }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.library.all })
+      // Update the copies kept for offline reading
+      if (user) scheduleLibrarySync(user.id)
+    },
   })
 }
 
@@ -78,6 +85,7 @@ export const useInfiniteLibrary = (enabled = true) =>
 /** Removes an article from the library page itself (no article cache involved). */
 export function useRemoveFromLibrary() {
   const queryClient = useQueryClient()
+  const { user } = useAuth()
   return useMutation({
     mutationFn: (slug: string) => engagementService.unbookmark(slug),
     onSuccess: (_res, slug) => {
@@ -85,6 +93,7 @@ export function useRemoveFromLibrary() {
       queryClient.setQueryData<ArticleDetails>(queryKeys.articles.detail(slug), (current) =>
         current ? { ...current, viewer: { liked: current.viewer?.liked ?? false, bookmarked: false } } : current,
       )
+      if (user) scheduleLibrarySync(user.id)
     },
   })
 }

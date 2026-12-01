@@ -5,8 +5,9 @@ import { queryKeys } from '@/api/queryKeys'
 import { authService } from '@/api/services/auth.service'
 import { useLocale } from '@/features/locale/LocaleContext'
 import { langToLocale } from '@/lib/locale'
-import { tokenStorage } from '@/lib/storage'
-import type { AuthSession } from '@/types'
+import { clearSavedArticles } from '@/lib/offline/savedArticles'
+import { profileStorage, tokenStorage } from '@/lib/storage'
+import type { AuthSession, User } from '@/types'
 import { AuthContext, type AuthContextValue } from './AuthContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -21,9 +22,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: 5 * 60_000,
   })
 
+  // The last loaded profile stands in while /auth/me can't answer (offline, or still loading)
+  const [storedProfile, setStoredProfile] = useState<User | null>(() => (token ? profileStorage.get<User>() : null))
+  useEffect(() => {
+    if (meQuery.data) profileStorage.set(meQuery.data)
+  }, [meQuery.data])
+
   const clearSession = useCallback(() => {
     tokenStorage.clear()
+    profileStorage.clear()
     setToken(null)
+    setStoredProfile(null)
+    // Saved copies belong to this reader: they leave the device with the session
+    void clearSavedArticles()
     queryClient.removeQueries({ queryKey: queryKeys.auth.me })
     queryClient.removeQueries({ queryKey: queryKeys.articles.forYouAll })
   }, [queryClient])
@@ -55,18 +66,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [clearSession])
 
   const value = useMemo<AuthContextValue>(() => {
-    const user = token ? (meQuery.data ?? null) : null
+    const user = token ? (meQuery.data ?? storedProfile) : null
     return {
       token,
       user,
       isAuthenticated: !!token,
       isVerified: !!user?.email_verified,
-      isLoading: !!token && meQuery.isPending,
+      isLoading: !!token && meQuery.isPending && !storedProfile,
       setSession,
       clearSession,
       logout,
     }
-  }, [token, meQuery.data, meQuery.isPending, setSession, clearSession, logout])
+  }, [token, meQuery.data, meQuery.isPending, storedProfile, setSession, clearSession, logout])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

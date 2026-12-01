@@ -6,6 +6,9 @@ import { CommentsSection } from '@/features/comments/CommentsSection'
 import { textLangProps } from '@/features/landing/format'
 import { ArrowIcon, Avatar, StoryMeta, useAuthorName } from '@/features/landing/parts'
 import { useLocale } from '@/features/locale/LocaleContext'
+import { OfflineNotice } from '@/features/offline/OfflineBand'
+import { useOnlineStatus } from '@/features/offline/useOnlineStatus'
+import { useSavedArticle } from '@/features/offline/useSavedArticles'
 import { useArticle } from '@/hooks/api/useWebApi'
 import { ArticleSource } from '@/types/enums'
 import type { ArticleDetails } from '@/types/models'
@@ -16,7 +19,25 @@ const ArticleBody = lazy(() => import('@/features/article/ArticleBody'))
 export default function ArticlePage() {
   const { slug } = useParams()
   const { t } = useLocale()
+  const online = useOnlineStatus()
   const article = useArticle(slug)
+  // No answer from the API: offline (requests wait, "paused"), or the request failed on the network
+  const unreachable =
+    !online || article.fetchStatus === 'paused' || (article.isError && article.error instanceof ApiError && article.error.isNetwork)
+  const saved = useSavedArticle(slug, unreachable && !article.data)
+
+  // Already loaded this visit: keep showing it, without the parts that need the network
+  if (article.data) return <ArticleView article={article.data} offline={!online} />
+
+  if (unreachable) {
+    if (saved.isPending) return <ArticleSkeleton />
+    if (saved.data) return <ArticleView article={saved.data.article} offline savedCopy />
+    return (
+      <div className="mx-auto max-w-[42.5rem] px-5 pb-24 pt-8">
+        <OfflineNotice message={t('offline.articleMissing')} />
+      </div>
+    )
+  }
 
   if (article.isPending) return <ArticleSkeleton />
 
@@ -36,10 +57,18 @@ export default function ArticlePage() {
     )
   }
 
-  return <ArticleView article={article.data} />
+  return null
 }
 
-function ArticleView({ article }: { article: ArticleDetails }) {
+interface ArticleViewProps {
+  article: ArticleDetails
+  /** No connection: hide likes, saving, sharing and comments (they all need the API) */
+  offline?: boolean
+  /** Rendered from the copy stored on this device */
+  savedCopy?: boolean
+}
+
+function ArticleView({ article, offline = false, savedCopy = false }: ArticleViewProps) {
   const { t } = useLocale()
   const author = useAuthorName(article)
   const imported = article.source.id === ArticleSource.RSS
@@ -77,9 +106,13 @@ function ArticleView({ article }: { article: ArticleDetails }) {
         </div>
       </div>
 
-      <div className="mt-8">
-        <ArticleActions article={article} />
-      </div>
+      {savedCopy && <p className="mt-6 text-[0.8125rem] text-ink-soft">{t('offline.savedCopy')}</p>}
+
+      {!offline && (
+        <div className="mt-8">
+          <ArticleActions article={article} />
+        </div>
+      )}
 
       <div {...textLangProps(article)} className="prose-read mt-10">
         {article.body ? (
@@ -105,12 +138,16 @@ function ArticleView({ article }: { article: ArticleDetails }) {
         </p>
       )}
 
-      {/* The same actions again once the reader reaches the end */}
-      <div className="mt-12">
-        <ArticleActions article={article} />
-      </div>
+      {!offline && (
+        <>
+          {/* The same actions again once the reader reaches the end */}
+          <div className="mt-12">
+            <ArticleActions article={article} />
+          </div>
 
-      <CommentsSection slug={article.slug} count={article.comments_count} />
+          <CommentsSection slug={article.slug} count={article.comments_count} />
+        </>
+      )}
 
       <Link
         to="/"

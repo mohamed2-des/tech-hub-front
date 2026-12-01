@@ -32,6 +32,12 @@ export const queryKeys = {
   library: {
     all: ['library'] as const,
   },
+  /** Saved copies on this device (IndexedDB, src/lib/offline), not the API */
+  offline: {
+    all: ['offline'] as const,
+    library: ['offline', 'library'] as const,
+    article: (slug: string) => ['offline', 'article', slug] as const,
+  },
   comments: {
     all: ['comments'] as const,
     list: (slug: string) => ['comments', slug] as const,

@@ -91,6 +91,17 @@ src/
 
 ---
 
+## PWA and offline
+
+- `vite-plugin-pwa` (`injectManifest`), handwritten worker in `sw/sw.ts` (own `tsconfig.sw.json`, WebWorker lib). It only runs in the build: test with `npm run build && npm run preview` (port 4173, same proxy as dev).
+- The worker precaches the app shell and fonts, serves `index.html` for navigations (not `/api`, `/s/`, `/storage`, `/admin`) and **never caches API responses**. Images go to the network; offline it serves covers from the `th-saved-covers` cache.
+- Offline reading = an explicit store of the reader's library: `src/lib/offline/savedArticles.ts` (IndexedDB `tech_hub_offline`, latest 50 saves). `scheduleLibrarySync(userId)` runs on start, on reconnect and after save/unsave; `clearSavedArticles()` runs with `clearSession` (sign-out, 401, account deletion). Copies are wiped when another reader signs in.
+- UI pieces: `features/offline/` (`useOnlineStatus`, `OfflineBand`, `OfflineNotice`, `OfflineSync`, `useSavedArticles`). Queries pause offline (`fetchStatus: 'paused'`), so offline branches check that, not only `isError`.
+- The last profile is kept in localStorage (`tech_hub.profile`) so a signed-in reader stays signed in when the app opens offline.
+- Icons: replace `public/pwa-icon.svg`, then `npx pwa-assets-generator`.
+
+---
+
 ## Code rules
 
 - Match the existing pattern of sibling files before inventing a new one.
