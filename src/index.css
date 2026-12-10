@@ -1,20 +1,30 @@
 @import 'tailwindcss';
 
 /*
- * Reading-first world, in the manner of Medium: white page, near-black ink,
- * hairline greys, one quiet green for interaction, pill-shaped controls.
+ * The clipping archive: cream newsprint ground, warm paper cards, brown ink, one burnt orange
+ * for actions and the current place, olive for bylines, maroon for "you liked / saved this",
+ * and a dark brown block for the lead and the footer. Section colours: features/article/track.ts.
  */
 @theme {
-  --color-paper: #ffffff;
-  --color-wash: #f9f9f9;
-  --color-ink: #242424;
-  --color-ink-soft: #6b6b6b;
-  --color-rule: #f2f2f2;
-  --color-rule-strong: #e5e5e5;
-  --color-pill: #f2f2f2;
-  --color-button: #191919;
-  --color-accent: #1a8917;
-  --color-accent-deep: #156d12;
+  --color-ground: #f6efe2;
+  --color-paper: #fdf9f0;
+  --color-wash: #efe5d3;
+  --color-ink: #35211a;
+  --color-ink-soft: #6b5646;
+  --color-rule: #e6dac4;
+  --color-rule-strong: #d3c2a5;
+  --color-pill: #ebdfca;
+  --color-button: #35211a;
+  --color-button-deep: #1f120c;
+  --color-accent: #a94a1b;
+  --color-accent-deep: #853711;
+  --color-olive: #56622f;
+  --color-signal: #8f2c28;
+  --color-signal-deep: #6f1f1c;
+  --color-ok-wash: #e7e9cf;
+  --color-ok: #434f22;
+  --color-board: #2a1911;
+  --color-board-soft: #cdbba2;
 
   --font-ui: 'Alexandria', 'Noto Naskh Arabic', system-ui, sans-serif;
   --font-serif: 'Noto Naskh Arabic', Charter, 'Bitstream Charter', Georgia, serif;
@@ -22,14 +32,16 @@
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-lift: 0 16px 32px -14px rgb(53 33 26 / 0.35), 0 3px 8px -2px rgb(53 33 26 / 0.1);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-ground);
     color: var(--color-ink);
     font-family: var(--font-ui);
-    scrollbar-color: #c4c4c4 var(--color-paper);
+    scrollbar-color: #c0ab8a var(--color-ground);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -41,7 +53,7 @@
   }
 
   ::selection {
-    background: #c9e9c7;
+    background: #f0cfae;
     color: var(--color-ink);
   }
 
@@ -66,6 +78,29 @@
 }
 
 @layer components {
+  /* The one authored moment: the lead cover wipes in from the edge where reading starts */
+  .lead-wipe {
+    animation: lead-wipe-ltr 560ms var(--ease-out-expo) both;
+  }
+  [dir='rtl'] .lead-wipe {
+    animation-name: lead-wipe-rtl;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lead-wipe {
+      animation: none;
+    }
+  }
+
+  /* Covers are printed slightly warm and faded, and regain full colour under the pointer */
+  .cover-print {
+    filter: sepia(0.32) saturate(0.82) contrast(0.97);
+    transition: filter 420ms var(--ease-out-expo);
+  }
+  .group:hover .cover-print,
+  .group:focus-within .cover-print {
+    filter: none;
+  }
+
   /* Reading prose: serif, long measure, generous leading (Arabic needs more than Latin) */
   .prose-read {
     font-family: var(--font-serif);
@@ -131,6 +166,15 @@
   /* Arabic has no true italic (browsers fake a slant), so only Latin quotes lean */
   .prose-read:lang(en) blockquote {
     font-style: italic;
+  }
+  .prose-read:lang(en) > p:first-child::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--color-accent);
+    font-family: var(--font-ui);
+    font-size: 3.4em;
+    font-weight: 700;
+    line-height: 0.8;
   }
   .prose-read hr {
     border: 0;
@@ -220,5 +264,22 @@
   }
   .prose-read .hljs-deletion {
     color: #b42318;
+  }
+}
+
+@keyframes lead-wipe-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes lead-wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }

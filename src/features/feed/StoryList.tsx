@@ -1,26 +1,27 @@
 import { useLocale } from '@/features/locale/LocaleContext'
 import { OfflineNotice } from '@/features/offline/OfflineBand'
 import { useOnlineStatus } from '@/features/offline/useOnlineStatus'
-import type { ReactNode } from 'react'
 import type { useInfiniteArticles } from '@/hooks/api/useWebApi'
+import type { useInfiniteLibrary } from '@/hooks/api/useEngagementApi'
 import type { Article } from '@/types/models'
-import { StoryRow, StoryRowSkeleton } from './StoryRow'
+import { ArticleCard, ArticleCardSkeleton } from './ArticleCard'
+import { gridClass } from './grid'
 
 interface StoryListProps {
-  query: ReturnType<typeof useInfiniteArticles>
+  query: ReturnType<typeof useInfiniteArticles> | ReturnType<typeof useInfiniteLibrary>
   /** Shown when the request succeeds with no articles */
   empty: string
-  /** Optional control at the end of each row */
-  rowAction?: (article: Article) => ReactNode
+  /** Grid width: `wide` fills the page (3 columns), `narrow` a reading column (2) */
+  width?: 'wide' | 'narrow'
 }
 
-const SKELETON_ROWS = 4
+const SKELETON_CARDS = 6
 
-/** The hairline-divided story list with its loading, empty and error states and a "show more" button. */
-export function StoryList({ query, empty, rowAction }: StoryListProps) {
+/** A grid of session cards with its loading, empty and error states and a "show more" button. */
+export function StoryList({ query, empty, width = 'wide' }: StoryListProps) {
   const { t } = useLocale()
   const online = useOnlineStatus()
-  const articles = query.data?.pages.flatMap((page) => page.items) ?? []
+  const articles: Article[] = query.data?.pages.flatMap((page) => page.items) ?? []
 
   // Offline, requests wait (paused) instead of failing: say so rather than show skeletons forever
   if ((!online || query.fetchStatus === 'paused') && articles.length === 0) {
@@ -29,11 +30,9 @@ export function StoryList({ query, empty, rowAction }: StoryListProps) {
 
   if (query.isPending) {
     return (
-      <div role="status" aria-label={t('feed.loading')}>
-        {Array.from({ length: SKELETON_ROWS }, (_, i) => (
-          <div key={i} className="border-b border-rule last:border-b-0">
-            <StoryRowSkeleton />
-          </div>
+      <div role="status" aria-label={t('feed.loading')} className={gridClass(width)}>
+        {Array.from({ length: width === 'wide' ? SKELETON_CARDS : 4 }, (_, i) => (
+          <ArticleCardSkeleton key={i} />
         ))}
       </div>
     )
@@ -46,7 +45,7 @@ export function StoryList({ query, empty, rowAction }: StoryListProps) {
         <button
           type="button"
           onClick={() => query.refetch()}
-          className="mt-5 cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-white"
+          className="mt-5 cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper"
         >
           {t('retry')}
         </button>
@@ -60,21 +59,21 @@ export function StoryList({ query, empty, rowAction }: StoryListProps) {
 
   return (
     <>
-      <ul aria-busy={query.isFetching}>
+      <ul aria-busy={query.isFetching} className={gridClass(width)}>
         {articles.map((article) => (
-          <li key={article.id} className="border-b border-rule last:border-b-0">
-            <StoryRow article={article} action={rowAction?.(article)} />
+          <li key={article.id}>
+            <ArticleCard article={article} />
           </li>
         ))}
       </ul>
 
       {query.hasNextPage && (
-        <div className="flex justify-center border-t border-rule pt-10">
+        <div className="flex justify-center pt-10">
           <button
             type="button"
             onClick={() => query.fetchNextPage()}
             disabled={query.isFetchingNextPage}
-            className="cursor-pointer rounded-full border border-ink px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-white disabled:cursor-wait disabled:border-rule-strong disabled:text-ink-soft disabled:hover:bg-transparent"
+            className="cursor-pointer rounded-full border border-ink bg-paper px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper disabled:cursor-wait disabled:border-rule-strong disabled:text-ink-soft disabled:hover:bg-paper"
           >
             {query.isFetchingNextPage ? t('feed.loading') : t('feed.loadMore')}
           </button>

@@ -12,7 +12,7 @@ function shareUrl(slug: string) {
 }
 
 /** On phones with a share sheet it opens the system sheet; elsewhere a small menu of networks. */
-export function ShareMenu({ slug, title }: { slug: string; title: string }) {
+export function ShareMenu({ slug, title, className = 'text-ink-soft hover:text-ink' }: { slug: string; title: string; className?: string }) {
   const { t } = useLocale()
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -63,12 +63,12 @@ export function ShareMenu({ slug, title }: { slug: string; title: string }) {
         aria-expanded={open}
         aria-controls={menuId}
         title={t('share.label')}
-        className="-m-2 flex cursor-pointer p-2 text-ink-soft transition-colors hover:text-ink"
+        className={`-m-2 flex cursor-pointer p-2 transition-colors duration-200 ${className}`}
       >
-        <ShareIcon />
+        <ShareIcon className="h-[1.15rem] w-[1.15rem]" />
       </button>
       {open && (
-        <div id={menuId} className="absolute end-0 top-[calc(100%+0.5rem)] z-30 w-52 rounded-md border border-rule-strong bg-paper py-2 text-[0.9375rem]">
+        <div id={menuId} className="absolute end-0 top-[calc(100%+0.5rem)] z-30 w-52 rounded-[10px] border border-rule-strong bg-paper py-2 text-[0.9375rem] text-ink shadow-lift">
           <button type="button" onClick={copy} className="block w-full cursor-pointer px-4 py-2.5 text-start transition-colors hover:bg-wash">
             <span role="status">{copied ? t('share.copied') : t('share.copy')}</span>
           </button>

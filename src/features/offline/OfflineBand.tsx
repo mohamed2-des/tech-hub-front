@@ -12,7 +12,7 @@ export function OfflineBand() {
 
   return (
     <div role="status" className="border-b border-rule-strong bg-wash">
-      <p className="mx-auto max-w-[84rem] px-5 py-3 text-[0.875rem] sm:px-10">
+      <p className="mx-auto max-w-[80rem] px-5 py-3 text-[0.875rem] sm:px-10">
         {t('offline.band')}{' '}
         {isAuthenticated && (
           <Link to="/library" className="font-medium underline">
@@ -34,7 +34,7 @@ export function OfflineNotice({ message }: { message: string }) {
       {isAuthenticated && (
         <Link
           to="/library"
-          className="mt-5 inline-flex cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-white"
+          className="mt-5 inline-flex cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper"
         >
           {t('offline.openLibrary')}
         </Link>

@@ -39,7 +39,7 @@ export default function WelcomeInterestsPage() {
           type="button"
           disabled={save.isPending}
           onClick={() => save.mutate({ interests: selected }, { onSuccess: () => navigate('/', { replace: true }) })}
-          className="inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-white transition-colors duration-200 hover:bg-black disabled:cursor-wait disabled:opacity-80"
+          className="inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
         >
           {save.isPending ? t('interests.saving') : t('interests.save')}
         </button>

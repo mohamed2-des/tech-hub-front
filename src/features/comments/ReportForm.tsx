@@ -30,14 +30,14 @@ export function ReportForm({ commentId, onClose }: { commentId: number; onClose:
 
   if (report.isSuccess) {
     return (
-      <p role="status" className="mt-3 rounded-md bg-[#e6f2e5] px-4 py-3 text-[0.875rem] text-accent-deep">
+      <p role="status" className="mt-3 rounded-[10px] bg-ok-wash px-4 py-3 text-[0.875rem] text-ok">
         {t('report.thanks')}
       </p>
     )
   }
 
   return (
-    <form onSubmit={submit} noValidate className="mt-3 rounded-md border border-rule-strong p-4">
+    <form onSubmit={submit} noValidate className="mt-3 rounded-[10px] border border-rule-strong p-4">
       <p id={titleId} className="text-[0.9375rem] font-medium">
         {t('report.title')}
       </p>
@@ -49,7 +49,7 @@ export function ReportForm({ commentId, onClose }: { commentId: number; onClose:
               name={`reason-${commentId}`}
               checked={reason === option.value}
               onChange={() => setReason(option.value)}
-              className="h-4 w-4 accent-[#191919]"
+              className="h-4 w-4 accent-accent"
             />
             {t(option.label)}
           </label>
@@ -65,7 +65,7 @@ export function ReportForm({ commentId, onClose }: { commentId: number; onClose:
         onChange={(e) => setNote(e.target.value)}
         rows={2}
         maxLength={500}
-        className="mt-2 block w-full rounded-md border border-rule-strong px-3 py-2 text-[0.9375rem] focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-2 block w-full rounded-[10px] border border-rule-strong px-3 py-2 text-[0.9375rem] focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       {report.isError && (
         <p role="alert" className="mt-2 text-[0.8125rem] text-[#a33a3a]">
@@ -76,7 +76,7 @@ export function ReportForm({ commentId, onClose }: { commentId: number; onClose:
         <button
           type="submit"
           disabled={reason === null || report.isPending}
-          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-white transition-colors duration-200 hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-not-allowed disabled:opacity-40"
         >
           {report.isPending ? t('report.sending') : t('report.submit')}
         </button>

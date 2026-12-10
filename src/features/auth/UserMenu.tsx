@@ -45,7 +45,7 @@ export function UserMenu({ user }: { user: User }) {
       </button>
 
       {open && (
-        <div id={menuId} className="absolute end-0 top-[calc(100%+0.75rem)] z-30 w-60 rounded-md border border-rule-strong bg-paper py-2 text-[0.9375rem]">
+        <div id={menuId} className="absolute end-0 top-[calc(100%+0.75rem)] z-30 w-60 rounded-[10px] border border-rule-strong bg-paper py-2 text-[0.9375rem]">
           <div className="border-b border-rule px-4 pb-3 pt-1">
             <p className="truncate font-medium">{user.name}</p>
             <p className="truncate text-[0.8125rem] text-ink-soft" dir="ltr">

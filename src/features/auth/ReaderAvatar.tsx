@@ -9,7 +9,7 @@ export function ReaderAvatar({ user, size = 'sm' }: { user: Pick<User, 'name' | 
   }
   const initial = (user.name || user.email).trim().charAt(0).toUpperCase()
   return (
-    <span aria-hidden="true" className={`${SIZES[size]} inline-flex shrink-0 select-none items-center justify-center rounded-full bg-ink font-medium text-white`}>
+    <span aria-hidden="true" className={`${SIZES[size]} inline-flex shrink-0 select-none items-center justify-center rounded-full bg-ink font-medium text-paper`}>
       {initial}
     </span>
   )

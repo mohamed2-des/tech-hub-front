@@ -35,7 +35,7 @@ export function VerifyBanner() {
 
   return (
     <div className="border-b border-rule-strong bg-wash">
-      <div className="mx-auto flex max-w-[84rem] flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 text-[0.875rem] sm:px-10">
+      <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 text-[0.875rem] sm:px-10">
         <p className="min-w-0 flex-1">{t('banner.unverified')}</p>
         <div className="flex items-center gap-4">
           {resend.isSuccess && cooldown > 0 ? (

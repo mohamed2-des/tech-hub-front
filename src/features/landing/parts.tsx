@@ -65,43 +65,6 @@ export function useAuthorName(article: Article) {
   return isTeam(article) ? t('team') : (article.source_name ?? '')
 }
 
-/** Round monogram standing in for an author photo: ink for the team, grey for outside sources. */
-export function Avatar({ article, size = 'sm' }: { article: Article; size?: 'sm' | 'lg' }) {
-  const name = useAuthorName(article)
-  const team = isTeam(article)
-  const letter = team ? 'T' : name.trim().charAt(0).toUpperCase()
-  const dims = size === 'lg' ? 'h-11 w-11 text-base' : 'h-6 w-6 text-[0.7rem]'
-  return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 select-none items-center justify-center rounded-full font-medium ${dims} ${
-        team ? 'bg-ink text-white' : 'bg-rule-strong text-ink'
-      }`}
-    >
-      {letter}
-    </span>
-  )
-}
-
-/** Avatar · author · "in" category — the line Medium sets above a story title. */
-export function AuthorLine({ article }: { article: Article }) {
-  const name = useAuthorName(article)
-  return (
-    <p className="flex min-w-0 items-center gap-2 text-[0.8125rem] text-ink">
-      <Avatar article={article} />
-      <bdi className="truncate font-medium">{name}</bdi>
-      {article.category && (
-        <>
-          <span aria-hidden="true" className="text-ink-soft">
-            ·
-          </span>
-          <span className="truncate text-ink-soft">{article.category.name}</span>
-        </>
-      )}
-    </p>
-  )
-}
-
 /** Date · reading time (or "summary" for imported items that only carry an excerpt). */
 export function StoryMeta({ article, withCounts = false }: { article: Article; withCounts?: boolean }) {
   const { t, locale } = useLocale()
@@ -112,7 +75,7 @@ export function StoryMeta({ article, withCounts = false }: { article: Article; w
   const number = (n: number) => new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en').format(n)
 
   return (
-    <p className="tabular flex flex-wrap items-center gap-x-2 text-[0.8125rem] text-ink-soft">
+    <p className={`tabular flex flex-wrap items-center gap-x-2 text-[0.8125rem] text-ink-soft`}>
       {parts.map((part, i) => (
         <span key={i} className="flex items-center gap-x-2">
           {i > 0 && <span aria-hidden="true">·</span>}

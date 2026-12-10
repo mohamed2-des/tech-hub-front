@@ -36,14 +36,14 @@ export interface Article {
   likes_count: number
   /** Comments + replies, deleted ones excluded */
   comments_count: number
+  /** The signed-in reader's own state (lists send it when a token is present); null for guests */
+  viewer: ArticleViewerState | null
 }
 
 /** Web ArticleDetailsResource */
 export interface ArticleDetails extends Article {
   /** Markdown body; null for RSS items (summary + link only) */
   body: string | null
-  /** The signed-in reader's own state; null for guests */
-  viewer: ArticleViewerState | null
 }
 
 export interface ArticleViewerState {

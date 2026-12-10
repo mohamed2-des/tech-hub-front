@@ -87,7 +87,9 @@ src/
 - Google: a full-page link to `/api/v1/web/auth/google/redirect`; the API callback sends the browser to `/auth/google/callback?code=…` (single use, 60 s) and the page exchanges the code. The token never appears in a URL.
 - Email links land on the frontend: `/verify-email?id&hash&expires&signature` (posted back to the API) and `/reset-password?token&email`.
 - Unverified readers can sign in and read; interactions use the backend `verified` middleware (403 + message) and `active` (suspended readers: 403). Suspending a reader revokes their tokens.
-- `ArticleDetails.viewer` is `{ liked, bookmarked }` for a signed-in reader (the article route reads the optional Bearer token) and `null` for guests. Like/bookmark hooks update the article cache optimistically and roll back on error.
+- `viewer` on every article (lists and details) is `{ liked, bookmarked }` for a signed-in reader (the routes read the optional Bearer token) and `null` for guests. Like/bookmark hooks patch every cached copy of the article optimistically and roll back on error.
+- `GET /web/articles?sort=popular` orders by likes then comments (default `latest`).
+- `/` is the front page; `/?category=`, `/?feed=for-you` and `/?feed=all` open one list by itself. `ScrollRestoration` + `useHashScroll` (MainLayout) own scrolling. Look and layout: `DESIGN.md`.
 
 ---
 

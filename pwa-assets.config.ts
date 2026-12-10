@@ -7,8 +7,8 @@ export default defineConfig({
     ...minimal2023Preset,
     transparent: { ...minimal2023Preset.transparent, padding: 0 },
     // The mark already fills its square; keep the padding small and the background ink
-    maskable: { ...minimal2023Preset.maskable, padding: 0.15, resizeOptions: { background: '#191919' } },
-    apple: { ...minimal2023Preset.apple, padding: 0.15, resizeOptions: { background: '#191919' } },
+    maskable: { ...minimal2023Preset.maskable, padding: 0.15, resizeOptions: { background: '#35211a' } },
+    apple: { ...minimal2023Preset.apple, padding: 0.15, resizeOptions: { background: '#35211a' } },
   },
   images: ['public/pwa-icon.svg'],
 })

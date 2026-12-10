@@ -2,13 +2,12 @@ import { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { LangValue } from '@/types/enums'
 
-/** Which list the home feed shows when no category is picked */
+/** The lists that open by themselves, besides the categories */
 export type FeedTab = 'for-you' | 'all'
 
 export interface FeedFilters {
   /**
-   * Explicit tab from the URL; `null` = the default (For you for a signed-in reader
-   * with interests, All otherwise). A picked category always means All.
+   * The list named in the URL; `null` (and no category) = the front page. A category wins over it.
    */
   feed: FeedTab | null
   /** Category slug, `null` = every category */
@@ -54,7 +53,7 @@ export function useFeedFilters() {
           return next
         },
         // Filter changes refine the same view; they should not pile up in history
-        { replace: true },
+        { replace: true, preventScrollReset: true },
       )
     },
     [setParams],

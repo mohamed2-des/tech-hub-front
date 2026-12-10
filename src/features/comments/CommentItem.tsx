@@ -87,13 +87,13 @@ export function CommentItem({ comment, slug }: { comment: Comment; slug: string 
           )}
 
           {mode === 'confirm-delete' && (
-            <div role="alertdialog" aria-label={t('comments.deleteConfirm')} className="mt-3 flex flex-wrap items-center gap-4 rounded-md bg-[#fbeceb] px-4 py-3 text-[0.875rem] text-[#8f2f2f]">
+            <div role="alertdialog" aria-label={t('comments.deleteConfirm')} className="mt-3 flex flex-wrap items-center gap-4 rounded-[10px] bg-[#fbeceb] px-4 py-3 text-[0.875rem] text-[#8f2f2f]">
               <span>{t('comments.deleteConfirm')}</span>
               <button
                 type="button"
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(comment.id, { onSuccess: () => setMode('idle') })}
-                className="cursor-pointer rounded-full bg-[#a33a3a] px-4 py-1.5 text-white transition-colors hover:bg-[#8f2f2f] disabled:opacity-60"
+                className="cursor-pointer rounded-full bg-[#a33a3a] px-4 py-1.5 text-paper transition-colors hover:bg-[#8f2f2f] disabled:opacity-60"
               >
                 {t('comments.delete')}
               </button>

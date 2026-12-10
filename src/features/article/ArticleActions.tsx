@@ -26,7 +26,7 @@ export function ArticleActions({ article }: { article: ArticleDetails }) {
             aria-label={liked ? t('actions.unlike') : t('actions.like')}
             title={liked ? t('actions.unlike') : t('actions.like')}
             onClick={() => guard(() => like.mutate(!liked))}
-            className={`-m-2 flex cursor-pointer items-center gap-1.5 p-2 transition-colors hover:text-ink ${liked ? 'text-ink' : ''}`}
+            className={`-m-2 flex cursor-pointer items-center gap-1.5 p-2 transition-colors hover:text-ink ${liked ? 'text-signal hover:text-signal-deep' : ''}`}
           >
             <HeartIcon filled={liked} />
             {article.likes_count > 0 && <span className="tabular text-sm">{count(article.likes_count, locale)}</span>}
@@ -43,7 +43,7 @@ export function ArticleActions({ article }: { article: ArticleDetails }) {
             aria-label={saved ? t('actions.unsave') : t('actions.save')}
             title={saved ? t('actions.unsave') : t('actions.save')}
             onClick={() => guard(() => bookmark.mutate(!saved))}
-            className={`-m-2 flex cursor-pointer p-2 transition-colors hover:text-ink ${saved ? 'text-ink' : ''}`}
+            className={`-m-2 flex cursor-pointer p-2 transition-colors hover:text-ink ${saved ? 'text-signal hover:text-signal-deep' : ''}`}
           >
             <BookmarkIcon filled={saved} />
           </button>

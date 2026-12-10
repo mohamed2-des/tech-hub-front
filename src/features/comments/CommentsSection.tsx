@@ -23,14 +23,14 @@ export function CommentsSection({ slug, count }: { slug: string; count: number }
 
       <div className="mt-6">
         {!isAuthenticated ? (
-          <p className="rounded-md bg-wash px-5 py-4 text-[0.9375rem] text-ink-soft">
+          <p className="rounded-[10px] bg-wash px-5 py-4 text-[0.9375rem] text-ink-soft">
             <Link to="/login" state={{ from: { ...location, hash: '#comments' } }} className="font-medium text-ink underline">
               {t('signIn')}
             </Link>{' '}
             — {t('comments.signIn')}
           </p>
         ) : user && !user.email_verified ? (
-          <p className="rounded-md bg-wash px-5 py-4 text-[0.9375rem] text-ink-soft">{t('comments.verify')}</p>
+          <p className="rounded-[10px] bg-wash px-5 py-4 text-[0.9375rem] text-ink-soft">{t('comments.verify')}</p>
         ) : user ? (
           <CommentComposer placeholder={t('comments.placeholder')} submitLabel={t('comments.publish')} onSubmit={(body) => create.mutateAsync({ body })} />
         ) : null}
@@ -63,7 +63,7 @@ export function CommentsSection({ slug, count }: { slug: string; count: number }
             type="button"
             onClick={() => comments.fetchNextPage()}
             disabled={comments.isFetchingNextPage}
-            className="cursor-pointer rounded-full border border-ink px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-white disabled:cursor-wait disabled:opacity-60"
+            className="cursor-pointer rounded-full border border-ink px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper disabled:cursor-wait disabled:opacity-60"
           >
             {comments.isFetchingNextPage ? t('feed.loading') : t('comments.more')}
           </button>

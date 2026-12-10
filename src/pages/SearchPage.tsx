@@ -30,16 +30,16 @@ export default function SearchPage() {
   const total = results.data?.pages[0]?.pagination?.total
 
   return (
-    <div className="mx-auto max-w-[42.5rem] px-5 pb-24 pt-12 sm:pt-16">
+    <div className="mx-auto max-w-[80rem] px-5 pb-24 pt-10 sm:px-10 sm:pt-14">
       <title>{query ? `${query} · Tech Hub` : `${t('search.title')} · Tech Hub`}</title>
 
       <h1 className="text-[clamp(1.85rem,4.5vw,2.625rem)] font-bold leading-[1.35]">{t('search.title')}</h1>
 
-      <form role="search" onSubmit={(e) => { e.preventDefault(); setFilters({ q: term.trim() }) }} className="mt-8">
+      <form role="search" className="mt-8 max-w-[42.5rem]" onSubmit={(e) => { e.preventDefault(); setFilters({ q: term.trim() }) }} >
         <label htmlFor="search-term" className="sr-only">
           {t('search.label')}
         </label>
-        <div className="flex items-center gap-3 rounded-full bg-pill px-5 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent">
+        <div className="flex items-center gap-3 rounded-full border border-rule-strong bg-paper px-5 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent">
           <SearchIcon className="shrink-0 text-ink-soft" />
           <input
             id="search-term"
@@ -56,7 +56,7 @@ export default function SearchPage() {
         </div>
       </form>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-rule-strong pb-4">
+      <div className="mb-8 mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-rule-strong pb-4">
         <p aria-live="polite" className="tabular text-sm text-ink-soft">
           {ready && total !== undefined ? formatResultCount(total, locale) : !ready ? t('search.hint') : ''}
         </p>

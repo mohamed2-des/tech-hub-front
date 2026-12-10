@@ -1,66 +1,102 @@
-import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useInfiniteQuery, useMutation, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { queryKeys } from '@/api/queryKeys'
 import { engagementService } from '@/api/services/engagement.service'
 import { useAuth } from '@/features/auth/AuthContext'
 import { scheduleLibrarySync } from '@/lib/offline/savedArticles'
-import type { ArticleDetails } from '@/types'
+import type { Article } from '@/types'
 
-type Snapshot = { previous: ArticleDetails | undefined }
+type Snapshot = [QueryKey, unknown][]
 
 /**
- * Like / unlike the open article. The heart and count change at once and roll back if the
- * request fails; the server's count then replaces the guess.
+ * The same article can sit in several cached lists at once (the lead, the most-engaged board,
+ * a category section, the detail page). A like or save patches every copy, so all cards agree.
+ */
+function mapArticles(data: unknown, slug: string, patch: (a: Article) => Article): unknown {
+  if (Array.isArray(data)) {
+    let changed = false
+    const next = data.map((item) => {
+      const mapped = mapArticles(item, slug, patch)
+      if (mapped !== item) changed = true
+      return mapped
+    })
+    return changed ? next : data
+  }
+  if (!data || typeof data !== 'object') return data
+  const record = data as Record<string, unknown>
+  if (typeof record.slug === 'string' && 'likes_count' in record) {
+    return record.slug === slug ? patch(record as unknown as Article) : data
+  }
+  for (const field of ['items', 'pages'] as const) {
+    if (Array.isArray(record[field])) {
+      const mapped = mapArticles(record[field], slug, patch)
+      return mapped === record[field] ? data : { ...record, [field]: mapped }
+    }
+  }
+  return data
+}
+
+function patchArticleEverywhere(queryClient: QueryClient, slug: string, patch: (a: Article) => Article): Snapshot {
+  const touched: Snapshot = []
+  for (const root of [queryKeys.articles.all, queryKeys.library.all]) {
+    for (const [key, data] of queryClient.getQueriesData({ queryKey: root })) {
+      const next = mapArticles(data, slug, patch)
+      if (next !== data) {
+        touched.push([key, data])
+        queryClient.setQueryData(key, next)
+      }
+    }
+  }
+  return touched
+}
+
+function restore(queryClient: QueryClient, snapshot: Snapshot | undefined) {
+  snapshot?.forEach(([key, data]) => queryClient.setQueryData(key, data))
+}
+
+const withViewer = (a: Article, change: Partial<NonNullable<Article['viewer']>>): Article['viewer'] => ({
+  liked: a.viewer?.liked ?? false,
+  bookmarked: a.viewer?.bookmarked ?? false,
+  ...change,
+})
+
+/**
+ * Like / unlike an article from its page or any card. The heart and count change at once
+ * everywhere and roll back if the request fails; the server's count then replaces the guess.
  */
 export function useToggleLike(slug: string) {
   const queryClient = useQueryClient()
-  const key = queryKeys.articles.detail(slug)
 
   return useMutation({
     mutationFn: (like: boolean) => (like ? engagementService.like(slug) : engagementService.unlike(slug)),
     onMutate: async (like): Promise<Snapshot> => {
-      await queryClient.cancelQueries({ queryKey: key })
-      const previous = queryClient.getQueryData<ArticleDetails>(key)
-      if (previous) {
-        queryClient.setQueryData<ArticleDetails>(key, {
-          ...previous,
-          likes_count: Math.max(0, previous.likes_count + (like ? 1 : -1)),
-          viewer: { bookmarked: previous.viewer?.bookmarked ?? false, liked: like },
-        })
-      }
-      return { previous }
+      await queryClient.cancelQueries({ queryKey: queryKeys.articles.all })
+      return patchArticleEverywhere(queryClient, slug, (a) => ({
+        ...a,
+        likes_count: Math.max(0, a.likes_count + (like ? 1 : -1)),
+        viewer: withViewer(a, { liked: like }),
+      }))
     },
-    onError: (_error, _like, snapshot) => {
-      if (snapshot?.previous) queryClient.setQueryData(key, snapshot.previous)
-    },
+    onError: (_error, _like, snapshot) => restore(queryClient, snapshot),
     onSuccess: (res) => {
-      queryClient.setQueryData<ArticleDetails>(key, (current) =>
-        current ? { ...current, likes_count: res.data.likes_count, viewer: { bookmarked: current.viewer?.bookmarked ?? false, liked: res.data.liked } } : current,
-      )
-      // Feed rows show like counts too
+      patchArticleEverywhere(queryClient, slug, (a) => ({ ...a, likes_count: res.data.likes_count, viewer: withViewer(a, { liked: res.data.liked }) }))
+      // The most-engaged order may have changed; refetch it on next view
       queryClient.invalidateQueries({ queryKey: queryKeys.articles.all, refetchType: 'none' })
     },
   })
 }
 
-/** Save / unsave the open article to My Library, with the same instant feedback. */
+/** Save / unsave an article to My Library, with the same instant feedback everywhere. */
 export function useToggleBookmark(slug: string) {
   const queryClient = useQueryClient()
   const { user } = useAuth()
-  const key = queryKeys.articles.detail(slug)
 
   return useMutation({
     mutationFn: (save: boolean) => (save ? engagementService.bookmark(slug) : engagementService.unbookmark(slug)),
     onMutate: async (save): Promise<Snapshot> => {
-      await queryClient.cancelQueries({ queryKey: key })
-      const previous = queryClient.getQueryData<ArticleDetails>(key)
-      if (previous) {
-        queryClient.setQueryData<ArticleDetails>(key, { ...previous, viewer: { liked: previous.viewer?.liked ?? false, bookmarked: save } })
-      }
-      return { previous }
+      await queryClient.cancelQueries({ queryKey: queryKeys.articles.all })
+      return patchArticleEverywhere(queryClient, slug, (a) => ({ ...a, viewer: withViewer(a, { bookmarked: save }) }))
     },
-    onError: (_error, _save, snapshot) => {
-      if (snapshot?.previous) queryClient.setQueryData(key, snapshot.previous)
-    },
+    onError: (_error, _save, snapshot) => restore(queryClient, snapshot),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.library.all })
       // Update the copies kept for offline reading
@@ -81,19 +117,3 @@ export const useInfiniteLibrary = (enabled = true) =>
     },
     enabled,
   })
-
-/** Removes an article from the library page itself (no article cache involved). */
-export function useRemoveFromLibrary() {
-  const queryClient = useQueryClient()
-  const { user } = useAuth()
-  return useMutation({
-    mutationFn: (slug: string) => engagementService.unbookmark(slug),
-    onSuccess: (_res, slug) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.library.all })
-      queryClient.setQueryData<ArticleDetails>(queryKeys.articles.detail(slug), (current) =>
-        current ? { ...current, viewer: { liked: current.viewer?.liked ?? false, bookmarked: false } } : current,
-      )
-      if (user) scheduleLibrarySync(user.id)
-    },
-  })
-}

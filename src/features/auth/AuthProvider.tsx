@@ -37,6 +37,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void clearSavedArticles()
     queryClient.removeQueries({ queryKey: queryKeys.auth.me })
     queryClient.removeQueries({ queryKey: queryKeys.articles.forYouAll })
+    // Article rows carry the reader's like/save state: drop it with the session
+    queryClient.invalidateQueries({ queryKey: queryKeys.articles.all })
   }, [queryClient])
 
   const setSession = useCallback(
@@ -44,6 +46,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       tokenStorage.set(session.token)
       setToken(session.token)
       queryClient.setQueryData(queryKeys.auth.me, session.user)
+      // Refetch article rows so they carry this reader's like/save state
+      queryClient.invalidateQueries({ queryKey: queryKeys.articles.all })
       // A reader's saved language wins when they sign in
       const preferred = langToLocale(session.user.lang)
       if (preferred !== locale) setLocale(preferred)

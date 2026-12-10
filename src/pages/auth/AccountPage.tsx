@@ -23,7 +23,7 @@ export default function AccountPage() {
   return (
     <div className="mx-auto max-w-[42.5rem] px-5 pb-24 pt-12 sm:pt-16">
       <title>{`${t('account.pageTitle')} · Tech Hub`}</title>
-      <h1 className="font-serif text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.25]">{t('account.pageTitle')}</h1>
+      <h1 className="text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.25]">{t('account.pageTitle')}</h1>
       <ProfileSection user={user} />
       <LanguageSection user={user} />
       <InterestsSection user={user} />
@@ -42,7 +42,7 @@ function Section({ title, lead, children }: { title: string; lead?: string; chil
   )
 }
 
-const PRIMARY = 'inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-white transition-colors duration-200 hover:bg-black disabled:cursor-wait disabled:opacity-80'
+const PRIMARY = 'inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80'
 const SECONDARY = 'inline-flex h-10 cursor-pointer items-center rounded-full border border-ink px-5 text-sm transition-colors duration-200 hover:bg-wash disabled:cursor-wait disabled:opacity-70'
 
 function ProfileSection({ user }: { user: User }) {
@@ -114,7 +114,7 @@ function ProfileSection({ user }: { user: User }) {
           <p className="text-[0.875rem] font-medium">{t('auth.email')}</p>
           <p className="mt-2 flex flex-wrap items-center gap-3 text-[0.95rem]">
             <bdi dir="ltr">{user.email}</bdi>
-            <span className={`rounded-full px-2.5 py-0.5 text-[0.75rem] ${user.email_verified ? 'bg-[#e6f2e5] text-accent-deep' : 'bg-pill text-ink-soft'}`}>
+            <span className={`rounded-full px-2.5 py-0.5 text-[0.75rem] ${user.email_verified ? 'bg-ok-wash text-ok' : 'bg-pill text-ink-soft'}`}>
               {user.email_verified ? t('account.verified') : t('account.unverified')}
             </span>
           </p>
@@ -251,7 +251,7 @@ function DeleteSection({ user }: { user: User }) {
             <button
               type="submit"
               disabled={remove.isPending || !proof.trim()}
-              className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#a33a3a] px-6 text-[0.95rem] text-white transition-colors duration-200 hover:bg-[#8f2f2f] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#a33a3a] px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-[#8f2f2f] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {remove.isPending ? t('account.deleting') : t('account.deleteSubmit')}
             </button>

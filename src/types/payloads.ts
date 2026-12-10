@@ -86,7 +86,11 @@ export interface ArticlesQuery {
   lang?: LangValue
   /** Matches title and excerpt */
   search?: string
+  /** latest (default) or popular: most liked, then most commented */
+  sort?: ArticleSort
 }
+
+export type ArticleSort = 'latest' | 'popular'
 
 /** POST /web/newsletter/subscribe */
 export interface SubscribeNewsletterPayload {

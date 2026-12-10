@@ -57,7 +57,7 @@ export function CommentComposer({ placeholder, submitLabel, onSubmit, initial = 
         autoFocus={autoFocus}
         disabled={pending}
         aria-invalid={error ? true : undefined}
-        className="block w-full resize-y rounded-md border border-rule-strong bg-paper px-4 py-3 font-serif text-[1rem] leading-[1.8] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70"
+        className="block w-full resize-y rounded-[10px] border border-rule-strong bg-paper px-4 py-3 font-serif text-[1rem] leading-[1.8] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70"
       />
       {error && (
         <p role="alert" className="mt-2 text-[0.8125rem] text-[#a33a3a]">
@@ -68,7 +68,7 @@ export function CommentComposer({ placeholder, submitLabel, onSubmit, initial = 
         <button
           type="submit"
           disabled={!ready || pending}
-          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-white transition-colors duration-200 hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-not-allowed disabled:opacity-40"
         >
           {pending ? t('comments.publishing') : submitLabel}
         </button>
