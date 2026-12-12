@@ -1,4 +1,4 @@
-import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
 import { authService } from '@/api/services/auth.service'
 import { WithBrand } from '@/features/landing/parts'
 import { useLocale } from '@/features/locale/LocaleContext'
@@ -81,6 +81,34 @@ export function PasswordField({ label, hint, error, className = '', ...input }: 
           <EyeIcon off={visible} />
         </button>
       </div>
+      <FieldNote id={noteId} hint={hint} error={error} />
+    </div>
+  )
+}
+
+interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {
+  label: string
+  hint?: string
+  error?: string | null
+}
+
+/** The multi-line sibling of TextField: label above, rounded box, then a hint or an error line. */
+export function TextAreaField({ label, hint, error, className = '', ...input }: TextAreaProps) {
+  const id = useId()
+  const noteId = `${id}-note`
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="block text-[0.875rem] font-medium">
+        {label}
+      </label>
+      <textarea
+        id={id}
+        dir="auto"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error || hint ? noteId : undefined}
+        className="mt-2 block min-h-36 w-full resize-y rounded-[14px] border border-rule-strong bg-paper px-4 py-3 text-[0.95rem] leading-relaxed text-ink transition-colors placeholder:text-ink-soft focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 aria-[invalid=true]:border-alert"
+        {...input}
+      />
       <FieldNote id={noteId} hint={hint} error={error} />
     </div>
   )

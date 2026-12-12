@@ -10,10 +10,6 @@ export const queryKeys = {
     me: ['auth', 'me'] as const,
   },
   static: {
-    privacy: ['static', 'privacy'] as const,
-    terms: ['static', 'terms'] as const,
-    aboutUs: ['static', 'about-us'] as const,
-    socialLinks: ['static', 'social-links'] as const,
     faqs: ['static', 'faqs'] as const,
   },
   articles: {

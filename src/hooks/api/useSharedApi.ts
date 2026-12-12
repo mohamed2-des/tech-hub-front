@@ -8,34 +8,6 @@ const LOOKUP_STALE_TIME = 60 * 60_000
 
 /* ----------------------------- Static ----------------------------- */
 
-export const usePrivacy = () =>
-  useQuery({
-    queryKey: queryKeys.static.privacy,
-    queryFn: async () => (await staticService.getPrivacy()).data.content,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
-export const useTerms = () =>
-  useQuery({
-    queryKey: queryKeys.static.terms,
-    queryFn: async () => (await staticService.getTerms()).data.content,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
-export const useAboutUs = () =>
-  useQuery({
-    queryKey: queryKeys.static.aboutUs,
-    queryFn: async () => (await staticService.getAboutUs()).data.content,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
-export const useSocialLinks = () =>
-  useQuery({
-    queryKey: queryKeys.static.socialLinks,
-    queryFn: async () => (await staticService.getSocialLinks()).data,
-    staleTime: LOOKUP_STALE_TIME,
-  })
-
 export const useFaqs = () =>
   useQuery({
     queryKey: queryKeys.static.faqs,

@@ -83,14 +83,6 @@ export interface Comment {
 
 /* ----------------------------- Shared ----------------------------- */
 
-/** GET /static/social-links (MediaSettings): profile URL per network, empty when unset */
-export type SocialLinks = Record<string, string>
-
-/** privacy / terms / about-us */
-export interface StaticContent {
-  content: string
-}
-
 /** FaqResource */
 export interface Faq {
   id: number

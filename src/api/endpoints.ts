@@ -4,10 +4,6 @@
  */
 export const endpoints = {
   static: {
-    privacy: '/static/privacy',
-    terms: '/static/terms',
-    aboutUs: '/static/about-us',
-    socialLinks: '/static/social-links',
     faqs: '/static/faqs',
     contactUs: '/static/contact-us',
   },

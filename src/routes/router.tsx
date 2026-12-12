@@ -10,6 +10,8 @@ import RegisterPage from '@/pages/auth/RegisterPage'
 import ResetPasswordPage from '@/pages/auth/ResetPasswordPage'
 import VerifyEmailPage from '@/pages/auth/VerifyEmailPage'
 import WelcomeInterestsPage from '@/pages/auth/WelcomeInterestsPage'
+import ContactPage from '@/pages/ContactPage'
+import FaqPage from '@/pages/FaqPage'
 import LandingPage from '@/pages/LandingPage'
 import LibraryPage from '@/pages/LibraryPage'
 import NotFoundPage from '@/pages/NotFoundPage'
@@ -23,6 +25,8 @@ export const router = createBrowserRouter([
       { index: true, element: <LandingPage /> },
       { path: 'articles/:slug', element: <ArticlePage /> },
       { path: 'search', element: <SearchPage /> },
+      { path: 'faq', element: <FaqPage /> },
+      { path: 'contact', element: <ContactPage /> },
 
       // Emailed links and the Google return work signed in or not
       { path: 'verify-email', element: <VerifyEmailPage /> },

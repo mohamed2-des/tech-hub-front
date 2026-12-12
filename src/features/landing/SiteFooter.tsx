@@ -5,7 +5,7 @@ import { useLocale } from '@/features/locale/LocaleContext'
 import { useArticleCategories } from '@/hooks/api/useWebApi'
 import { Brand, WithBrand } from './parts'
 
-/** The dark footer: the wordmark, then the sections, reading links and the reader's account. */
+/** The dark footer: the logo, then the sections, reading links, the reader's account and help. */
 export function SiteFooter() {
   const { t } = useLocale()
   const { isAuthenticated } = useAuth()
@@ -32,12 +32,19 @@ export function SiteFooter() {
       ],
     },
     { title: t('footer.account'), links: account },
+    {
+      title: t('footer.help'),
+      links: [
+        { to: '/faq', label: t('faq.title') },
+        { to: '/contact', label: t('contact.title') },
+      ],
+    },
   ].filter((column) => column.links.length > 0)
 
   return (
     <footer className="bg-board text-cream [&_:focus-visible]:outline-cream">
       <div className="mx-auto max-w-[80rem] px-5 sm:px-10">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-14 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-14 md:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]">
           <div className="col-span-2 md:col-span-1">
             <Brand onBoard size="footer" />
             <p className="mt-4 max-w-[20rem] text-[0.9375rem] leading-relaxed text-board-soft">{t('tagline')}</p>

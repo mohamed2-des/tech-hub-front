@@ -55,12 +55,13 @@ export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
 
 /**
  * Mark + "TechHub" wordmark: one fixed lockup in both languages, never mirrored (always mark first,
- * then the name). Brand colours from the logo sheet; `onBoard` is for the dark footer.
+ * then the name). Only as wide as itself (w-fit), so in an Arabic column it sits at the start, on the right.
+ * Brand colours from the logo sheet; `onBoard` is for the dark footer.
  */
 export function Brand({ onBoard = false, size = 'masthead' }: { onBoard?: boolean; size?: 'masthead' | 'footer' }) {
   const big = size === 'masthead'
   return (
-    <Link to="/" aria-label="Tech Hub" dir="ltr" className={`flex shrink-0 items-center ${big ? 'gap-2 sm:gap-2.5' : 'gap-2.5'}`}>
+    <Link to="/" aria-label="Tech Hub" dir="ltr" className={`flex w-fit shrink-0 items-center ${big ? 'gap-2 sm:gap-2.5' : 'gap-2.5'}`}>
       {/* Smaller on phones, so the header row still fits a 375px screen */}
       <LogoMark className={big ? 'h-8 w-8 sm:h-10 sm:w-10' : 'h-10 w-10'} />
       <Wordmark onBoard={onBoard} className={big ? 'h-4 sm:h-6' : 'h-6'} />
