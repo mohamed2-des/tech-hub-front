@@ -34,7 +34,6 @@ export default function LoginPage() {
 
   return (
     <AuthShell title={t('auth.signInTitle')} lead={t('auth.signInLead')}>
-      <title>{`${t('signIn')} · Tech Hub`}</title>
       {state.notice && !login.isError && (
         <div className="mb-6">
           <FormMessage tone="status">{state.notice}</FormMessage>

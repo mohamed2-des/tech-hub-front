@@ -52,7 +52,7 @@ export default function ArticlePage() {
         <button
           type="button"
           onClick={() => article.refetch()}
-          className="mt-5 cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper"
+          className="mt-5 cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-cream"
         >
           {t('retry')}
         </button>
@@ -78,7 +78,6 @@ function ArticleView({ article, offline = false, savedCopy = false }: ArticleVie
 
   return (
     <article>
-      <title>{`${article.title} · Tech Hub`}</title>
 
       <header className="mx-auto max-w-[52rem] px-5 pt-10 text-center sm:px-10 sm:pt-14">
         <h1 {...textLangProps(article)} className="text-balance text-[clamp(1.9rem,4.4vw,3rem)] font-bold leading-[1.35] tracking-[-0.01em]">
@@ -92,7 +91,7 @@ function ArticleView({ article, offline = false, savedCopy = false }: ArticleVie
         <div aria-hidden="true" className="mx-auto mt-7 h-0.5 w-14 bg-accent" />
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <TrackChip article={article} />
-          {author && <bdi className="text-[0.9375rem] font-medium text-olive">{author}</bdi>}
+          {author && <bdi className="text-[0.9375rem] font-medium text-teal">{author}</bdi>}
           <StoryMeta article={article} />
         </div>
       </header>
@@ -132,7 +131,7 @@ function ArticleView({ article, offline = false, savedCopy = false }: ArticleVie
                   href={article.source_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-colors duration-200 hover:bg-accent-deep"
+                  className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-action px-5 py-2.5 text-sm font-medium text-cream transition-colors duration-200 hover:bg-action-deep"
                 >
                   {t('readAtSource')}
                   <ArrowIcon />
@@ -159,7 +158,7 @@ function ArticleView({ article, offline = false, savedCopy = false }: ArticleVie
       <div className="mx-auto max-w-[80rem] px-5 pb-24 pt-14 sm:px-10">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper"
+          className="inline-flex items-center gap-2 rounded-full border border-ink bg-paper px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-cream"
         >
           <ArrowIcon className="rotate-180" />
           {t('backHome')}

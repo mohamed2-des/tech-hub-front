@@ -34,7 +34,7 @@ export function OfflineNotice({ message }: { message: string }) {
       {isAuthenticated && (
         <Link
           to="/library"
-          className="mt-5 inline-flex cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper"
+          className="mt-5 inline-flex cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-cream"
         >
           {t('offline.openLibrary')}
         </Link>

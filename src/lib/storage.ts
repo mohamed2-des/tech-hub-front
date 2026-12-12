@@ -1,6 +1,8 @@
 const TOKEN_KEY = 'tech_hub.token'
 const LOCALE_KEY = 'tech_hub.locale'
 const PROFILE_KEY = 'tech_hub.profile'
+/** Also read by the inline script in index.html */
+export const THEME_KEY = 'tech_hub.theme'
 
 export const tokenStorage = {
   get: (): string | null => localStorage.getItem(TOKEN_KEY),
@@ -11,6 +13,11 @@ export const tokenStorage = {
 export const localeStorage = {
   get: (): string | null => localStorage.getItem(LOCALE_KEY),
   set: (locale: string) => localStorage.setItem(LOCALE_KEY, locale),
+}
+
+export const themeStorage = {
+  get: (): string | null => localStorage.getItem(THEME_KEY),
+  set: (theme: string) => localStorage.setItem(THEME_KEY, theme),
 }
 
 /**

@@ -57,7 +57,7 @@ export function LeadBlock({ lead, latest }: { lead: Article | undefined; latest:
     return <div aria-hidden="true" className="h-[34rem] rounded-[14px] bg-rule motion-safe:animate-pulse" />
   }
   return (
-    <div className={`grid rounded-[14px] bg-board text-paper ${latest.length > 0 ? 'lg:grid-cols-[minmax(0,1fr)_22rem]' : ''}`}>
+    <div className={`grid rounded-[14px] bg-board text-cream ${latest.length > 0 ? 'lg:grid-cols-[minmax(0,1fr)_22rem]' : ''}`}>
       <LeadStory article={lead} />
       {latest.length > 0 && <LatestPanel articles={latest} />}
     </div>
@@ -73,17 +73,17 @@ function LeadStory({ article }: { article: Article }) {
       <TrackChip article={article} className="absolute start-5 top-5 sm:start-8 sm:top-8" />
       <div className="p-5 sm:p-8">
         <h1 {...textLangProps(article)} className="text-balance text-start text-[clamp(1.75rem,3.6vw,2.875rem)] font-bold leading-[1.35] tracking-[-0.01em]">
-          <Link to={to} className="outline-none after:absolute after:inset-0 after:z-0 after:rounded-[14px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-paper">
+          <Link to={to} className="outline-none after:absolute after:inset-0 after:z-0 after:rounded-[14px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-cream">
             {article.title}
           </Link>
         </h1>
         {article.excerpt && (
-          <p {...textLangProps(article)} className="mt-3 line-clamp-2 text-start font-serif text-[1.0625rem] leading-[1.8] text-paper/90 sm:text-[1.125rem]">
+          <p {...textLangProps(article)} className="mt-3 line-clamp-2 text-start font-serif text-[1.0625rem] leading-[1.8] text-cream/90 sm:text-[1.125rem]">
             {article.excerpt}
           </p>
         )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-          <Link to={to} className="relative z-10 inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[0.9375rem] font-medium text-ink transition-colors duration-200 hover:bg-pill">
+          <Link to={to} className="relative z-10 inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[0.9375rem] font-medium text-ink transition-colors duration-200 hover:bg-pill dark:bg-action dark:text-cream dark:hover:bg-action-deep">
             {t('lead.read')}
             <ArrowIcon />
           </Link>
@@ -99,18 +99,18 @@ function LeadStory({ article }: { article: Article }) {
 function LatestPanel({ articles }: { articles: Article[] }) {
   const { t, locale } = useLocale()
   return (
-    <section aria-labelledby="newest-title" className="flex flex-col p-5 sm:p-7 [&_:focus-visible]:outline-paper">
+    <section aria-labelledby="newest-title" className="flex flex-col p-5 sm:p-7 [&_:focus-visible]:outline-cream">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="newest-title" className="text-[1.25rem] font-bold">
           {t('newest.title')}
         </h2>
-        <Link to="/?feed=all" className="text-[0.8125rem] text-board-soft transition-colors hover:text-paper">
+        <Link to="/?feed=all" className="text-[0.8125rem] text-board-soft transition-colors hover:text-cream">
           {t('section.more')}
         </Link>
       </div>
       <ul className="mt-3 flex flex-1 flex-col justify-between">
         {articles.map((article) => (
-          <li key={article.id} className="border-t border-paper/15 py-3.5 first:border-t-0">
+          <li key={article.id} className="border-t border-cream/15 py-3.5 first:border-t-0">
             <Link to={`/articles/${article.slug}`} className="group block">
               <span className="block text-[0.8125rem] text-board-soft">
                 {article.category && `${article.category.name} · `}
@@ -217,7 +217,7 @@ export function ForYouInvitation({ state }: { state: Exclude<ForYouState, 'ready
       <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
         <Link
           to={guest ? '/register' : '/welcome/interests'}
-          className="inline-flex rounded-full bg-accent px-6 py-3 font-medium text-paper transition-colors duration-200 hover:bg-accent-deep"
+          className="inline-flex rounded-full bg-action px-6 py-3 font-medium text-cream transition-colors duration-200 hover:bg-action-deep"
         >
           {guest ? t('account.cta') : t('forYou.pick')}
         </Link>

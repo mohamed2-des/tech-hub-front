@@ -1,30 +1,47 @@
 @import 'tailwindcss';
 
+/* For the rare element the tokens below cannot flip by themselves */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
- * The clipping archive: cream newsprint ground, warm paper cards, brown ink, one burnt orange
- * for actions and the current place, olive for bylines, maroon for "you liked / saved this",
- * and a dark brown block for the lead and the footer. Section colours: features/article/track.ts.
+ * Concept A (chosen 2026-12-12): a soft off-white page, white surfaces, dark slate text instead of
+ * black, and the logo's blue for actions, links and the current place. Night values sit under
+ * [data-theme='dark'] below; the admin panel uses the same ones. Section colours: track.ts.
  */
 @theme {
-  --color-ground: #f6efe2;
-  --color-paper: #fdf9f0;
-  --color-wash: #efe5d3;
-  --color-ink: #35211a;
-  --color-ink-soft: #6b5646;
-  --color-rule: #e6dac4;
-  --color-rule-strong: #d3c2a5;
-  --color-pill: #ebdfca;
-  --color-button: #35211a;
-  --color-button-deep: #1f120c;
-  --color-accent: #a94a1b;
-  --color-accent-deep: #853711;
-  --color-olive: #56622f;
-  --color-signal: #8f2c28;
-  --color-signal-deep: #6f1f1c;
-  --color-ok-wash: #e7e9cf;
-  --color-ok: #434f22;
-  --color-board: #2a1911;
-  --color-board-soft: #cdbba2;
+  --color-ground: #f7f8fb;
+  --color-paper: #ffffff;
+  --color-wash: #eef1f7;
+  --color-ink: #1f2433;
+  --color-ink-soft: #4a5270;
+  --color-rule: #e3e7f0;
+  --color-rule-strong: #cfd5e2;
+  --color-pill: #e9edf5;
+  --color-button: #1e6fe8;
+  --color-button-deep: #1858ba;
+  /* Text on any dark or coloured fill (board, buttons, section chips), in both modes */
+  --color-cream: #ffffff;
+  /* Fill of the main invitations; `accent` is for text, marks and focus */
+  --color-action: #1e6fe8;
+  --color-action-deep: #1858ba;
+  /* The logo blue, one step deeper so small text keeps 4.5:1 on the off-white page */
+  --color-accent: #1a64d4;
+  --color-accent-deep: #1550ab;
+  /* Bylines: the teal of the logo's dot, deep enough to read */
+  --color-teal: #0b7a6e;
+  --color-signal: #d63b4c;
+  --color-signal-deep: #b02a3b;
+  --color-ok-wash: #e3f5ef;
+  --color-ok: #0b6b52;
+  --color-alert: #c42f3e;
+  --color-alert-deep: #a3242f;
+  --color-alert-wash: #fdecee;
+  --color-alert-fill: #c42f3e;
+  --color-alert-fill-deep: #a3242f;
+  /* The one dark region in the light mode: the lead block, picture-card feet, the footer */
+  --color-board: #1a1d23;
+  --color-board-soft: #a0a7b4;
+  --color-board-accent: #5aa9ff;
 
   --font-ui: 'Alexandria', 'Noto Naskh Arabic', system-ui, sans-serif;
   --font-serif: 'Noto Naskh Arabic', Charter, 'Bitstream Charter', Georgia, serif;
@@ -33,15 +50,65 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-lift: 0 16px 32px -14px rgb(53 33 26 / 0.35), 0 3px 8px -2px rgb(53 33 26 / 0.1);
+  --shadow-lift: 0 16px 32px -14px rgb(31 36 51 / 0.22), 0 3px 8px -2px rgb(31 36 51 / 0.08);
+}
+
+/* Night: soft dark slate, never pure black or white; the blue lifts so links read without glowing */
+@layer theme {
+  [data-theme='dark'] {
+    --color-ground: #121418;
+    --color-paper: #1a1d23;
+    --color-wash: #20242b;
+    --color-ink: #e3e6eb;
+    --color-ink-soft: #a0a7b4;
+    --color-rule: #2a2f38;
+    --color-rule-strong: #3a414d;
+    --color-pill: #262b34;
+    --color-button: #2563c9;
+    --color-button-deep: #1f56b0;
+    --color-cream: #f1f4f8;
+    --color-action: #2563c9;
+    --color-action-deep: #1f56b0;
+    --color-accent: #5aa9ff;
+    --color-accent-deep: #8cc4ff;
+    --color-teal: #4fd1c1;
+    --color-signal: #f27583;
+    --color-signal-deep: #f799a3;
+    --color-ok-wash: #15302a;
+    --color-ok: #7fddbf;
+    --color-alert: #f28b8b;
+    --color-alert-deep: #f6a9a9;
+    --color-alert-wash: #3a1c20;
+    --color-alert-fill: #b73441;
+    --color-alert-fill-deep: #a02c38;
+    --color-board: #1a1d23;
+    --color-board-soft: #a0a7b4;
+    --color-board-accent: #5aa9ff;
+
+    --shadow-lift: 0 16px 32px -14px rgb(0 0 0 / 0.6), 0 3px 8px -2px rgb(0 0 0 / 0.3);
+
+    --selection: #24467a;
+    --scrollbar: #3a414d;
+    --code-keyword: #ff7b72;
+    --code-string: #a5d6ff;
+    --code-title: #d2a8ff;
+    --code-literal: #79c0ff;
+    --code-type: #ffa657;
+
+    color-scheme: dark;
+  }
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
   html {
     background: var(--color-ground);
     color: var(--color-ink);
     font-family: var(--font-ui);
-    scrollbar-color: #c0ab8a var(--color-ground);
+    scrollbar-color: var(--scrollbar, #c3cad8) var(--color-ground);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -53,7 +120,7 @@
   }
 
   ::selection {
-    background: #f0cfae;
+    background: var(--selection, #cfe1fc);
     color: var(--color-ink);
   }
 
@@ -91,14 +158,55 @@
     }
   }
 
-  /* Covers are printed slightly warm and faded, and regain full colour under the pointer */
+  /* Covers sit slightly dimmed at night and brighten under the pointer, and lean in a little */
   .cover-print {
-    filter: sepia(0.32) saturate(0.82) contrast(0.97);
-    transition: filter 420ms var(--ease-out-expo);
+    transition:
+      filter 420ms var(--ease-out-expo),
+      scale 700ms var(--ease-out-expo);
   }
-  .group:hover .cover-print,
-  .group:focus-within .cover-print {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover .cover-print {
+      scale: 1.045;
+    }
+  }
+
+  /* Each page fades up as it opens */
+  @media (prefers-reduced-motion: no-preference) {
+    .page-in {
+      animation: page-in 380ms var(--ease-out-expo) backwards;
+    }
+  }
+
+  /* Cards rise into place as they scroll into view (where the browser can tie it to scrolling) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+    }
+  }
+
+  /* A like or a save pops once */
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-pop {
+      animation: icon-pop 420ms var(--ease-out-expo);
+    }
+  }
+  [data-theme='dark'] .cover-print {
+    filter: brightness(0.86);
+  }
+  [data-theme='dark'] .group:is(:hover, :focus-within) .cover-print {
     filter: none;
+  }
+
+  /* A section's name in its own colour; those colours are too deep to read on dark slate */
+  .text-track {
+    color: var(--track);
+  }
+  [data-theme='dark'] .text-track {
+    color: color-mix(in oklab, var(--track) 45%, var(--color-cream));
   }
 
   /* Reading prose: serif, long measure, generous leading (Arabic needs more than Latin) */
@@ -239,7 +347,7 @@
   }
 
   /*
-   * Code colours: a quiet light set, every token ≥4.5:1 on the wash background.
+   * Code colours: a quiet set per mode, every token ≥4.5:1 on the wash background.
    * Only used inside code blocks; green stays reserved for interaction.
    */
   .prose-read .hljs-comment,
@@ -248,25 +356,48 @@
     font-style: italic;
   }
   .prose-read :is(.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-meta .hljs-keyword) {
-    color: #b42318;
+    color: var(--code-keyword, #b42318);
   }
   .prose-read :is(.hljs-string, .hljs-regexp, .hljs-addition) {
-    color: #0a3069;
+    color: var(--code-string, #0a3069);
   }
   .prose-read :is(.hljs-title, .hljs-title.function_, .hljs-section) {
-    color: #6639ba;
+    color: var(--code-title, #6639ba);
   }
   .prose-read :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-attribute) {
-    color: #0550ae;
+    color: var(--code-literal, #0550ae);
   }
   .prose-read :is(.hljs-type, .hljs-class .hljs-title, .hljs-tag, .hljs-name, .hljs-symbol) {
-    color: #953800;
+    color: var(--code-type, #953800);
   }
   .prose-read .hljs-deletion {
-    color: #b42318;
+    color: var(--code-keyword, #b42318);
   }
 }
 
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes icon-pop {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  100% {
+    scale: 1;
+  }
+}
 @keyframes lead-wipe-ltr {
   from {
     clip-path: inset(0 100% 0 0);

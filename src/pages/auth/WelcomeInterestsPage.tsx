@@ -19,7 +19,6 @@ export default function WelcomeInterestsPage() {
 
   return (
     <AuthShell title={t('interests.title')} lead={t('interests.lead')}>
-      <title>{`${t('interests.title')} · Tech Hub`}</title>
       {categories.isPending ? (
         <p role="status" className="text-ink-soft">
           {t('feed.loading')}
@@ -39,7 +38,7 @@ export default function WelcomeInterestsPage() {
           type="button"
           disabled={save.isPending}
           onClick={() => save.mutate({ interests: selected }, { onSuccess: () => navigate('/', { replace: true }) })}
-          className="inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
+          className="inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-cream transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
         >
           {save.isPending ? t('interests.saving') : t('interests.save')}
         </button>

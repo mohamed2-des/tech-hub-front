@@ -44,7 +44,7 @@ export default function VerifyEmailPage() {
   if (verify.isSuccess) {
     return (
       <AuthShell title={t('verify.successTitle')} lead={t('verify.successBody')}>
-        <Link to="/" className="inline-flex rounded-full bg-button px-6 py-2.5 text-paper transition-colors duration-200 hover:bg-button-deep">
+        <Link to="/" className="inline-flex rounded-full bg-button px-6 py-2.5 text-cream transition-colors duration-200 hover:bg-button-deep">
           {t('hero.cta')}
         </Link>
       </AuthShell>
@@ -62,7 +62,7 @@ export default function VerifyEmailPage() {
               type="button"
               onClick={() => resend.mutate()}
               disabled={resend.isPending}
-              className="cursor-pointer rounded-full bg-button px-6 py-2.5 text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
+              className="cursor-pointer rounded-full bg-button px-6 py-2.5 text-cream transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
             >
               {resend.isPending ? t('banner.sending') : t('verify.resend')}
             </button>

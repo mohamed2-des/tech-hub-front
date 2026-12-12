@@ -7,7 +7,7 @@ import { ReaderAvatar } from './ReaderAvatar'
 
 /** The signed-in reader's avatar button and its small menu: account, sign out. */
 export function UserMenu({ user }: { user: User }) {
-  const { t } = useLocale()
+  const { t, dir } = useLocale()
   const navigate = useNavigate()
   const logout = useLogout()
   const [open, setOpen] = useState(false)
@@ -45,7 +45,8 @@ export function UserMenu({ user }: { user: User }) {
       </button>
 
       {open && (
-        <div id={menuId} className="absolute end-0 top-[calc(100%+0.75rem)] z-30 w-60 rounded-[10px] border border-rule-strong bg-paper py-2 text-[0.9375rem]">
+        // The header row is fixed left-to-right (avatar on the right, so the menu is pinned right); its text reads in the page's language
+        <div id={menuId} dir={dir} className="absolute right-0 top-[calc(100%+0.75rem)] z-30 w-60 rounded-[10px] border border-rule-strong bg-paper py-2 text-[0.9375rem]">
           <div className="border-b border-rule px-4 pb-3 pt-1">
             <p className="truncate font-medium">{user.name}</p>
             <p className="truncate text-[0.8125rem] text-ink-soft" dir="ltr">

@@ -7,6 +7,7 @@ import '@fontsource/alexandria/arabic-700.css'
 import '@fontsource/alexandria/latin-400.css'
 import '@fontsource/alexandria/latin-500.css'
 import '@fontsource/alexandria/latin-700.css'
+// Readex Pro: the wordmark only
 import '@fontsource/noto-naskh-arabic/arabic-400.css'
 import '@fontsource/noto-naskh-arabic/arabic-700.css'
 import '@fontsource/noto-naskh-arabic/latin-400.css'

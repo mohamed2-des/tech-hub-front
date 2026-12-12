@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useInteractionGate } from '@/features/auth/useInteractionGate'
 import { useLocale } from '@/features/locale/LocaleContext'
@@ -19,9 +20,11 @@ export function CardActions({ article, tone = 'light' }: { article: Article; ton
   const bookmark = useToggleBookmark(article.slug)
   const liked = article.viewer?.liked ?? false
   const saved = article.viewer?.bookmarked ?? false
+  // Which icon pops: only the one just switched on, never every liked card on load
+  const [pop, setPop] = useState<'like' | 'save' | null>(null)
 
-  const idle = tone === 'dark' ? 'text-board-soft hover:text-paper' : 'text-ink-soft hover:text-ink'
-  const on = tone === 'dark' ? 'text-paper' : 'text-signal'
+  const idle = tone === 'dark' ? 'text-board-soft hover:text-cream' : 'text-ink-soft hover:text-ink'
+  const on = tone === 'dark' ? 'text-cream' : 'text-signal'
 
   return (
     <div className="relative z-10">
@@ -30,12 +33,18 @@ export function CardActions({ article, tone = 'light' }: { article: Article; ton
           <button
             type="button"
             aria-pressed={liked}
+            onAnimationEnd={() => setPop(null)}
             aria-label={liked ? t('actions.unlike') : t('actions.like')}
             title={liked ? t('actions.unlike') : t('actions.like')}
-            onClick={() => guard(() => like.mutate(!liked))}
+            onClick={() =>
+              guard(() => {
+                if (!liked) setPop('like')
+                like.mutate(!liked)
+              })
+            }
             className={`-m-2 flex cursor-pointer items-center gap-1.5 p-2 transition-colors duration-200 ${liked ? on : idle}`}
           >
-            <HeartIcon filled={liked} className="h-[1.15rem] w-[1.15rem]" />
+            <HeartIcon filled={liked} className={`h-[1.15rem] w-[1.15rem] ${pop === 'like' ? 'icon-pop' : ''}`} />
             {article.likes_count > 0 && <span className="tabular text-[0.8125rem]">{count(article.likes_count, locale)}</span>}
           </button>
           <Link
@@ -52,12 +61,18 @@ export function CardActions({ article, tone = 'light' }: { article: Article; ton
           <button
             type="button"
             aria-pressed={saved}
+            onAnimationEnd={() => setPop(null)}
             aria-label={saved ? t('actions.unsave') : t('actions.save')}
             title={saved ? t('actions.unsave') : t('actions.save')}
-            onClick={() => guard(() => bookmark.mutate(!saved))}
+            onClick={() =>
+              guard(() => {
+                if (!saved) setPop('save')
+                bookmark.mutate(!saved)
+              })
+            }
             className={`-m-2 flex cursor-pointer p-2 transition-colors duration-200 ${saved ? on : idle}`}
           >
-            <BookmarkIcon filled={saved} className="h-[1.15rem] w-[1.15rem]" />
+            <BookmarkIcon filled={saved} className={`h-[1.15rem] w-[1.15rem] ${pop === 'save' ? 'icon-pop' : ''}`} />
           </button>
           <ShareMenu slug={article.slug} title={article.title} className={idle} />
         </div>

@@ -45,7 +45,6 @@ export default function ResetPasswordPage() {
 
   return (
     <AuthShell title={t('reset.title')} lead={t('reset.lead')}>
-      <title>{`${t('reset.title')} · Tech Hub`}</title>
       <p className="-mt-4 mb-6 text-[0.9375rem] text-ink-soft">
         <bdi dir="ltr">{email}</bdi>
       </p>

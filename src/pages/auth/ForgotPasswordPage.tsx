@@ -22,7 +22,6 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthShell title={t('forgot.title')} lead={t('forgot.lead')}>
-      <title>{`${t('forgot.title')} · Tech Hub`}</title>
       {forgot.isSuccess ? (
         // The same answer whether or not the email exists
         <FormMessage tone="status">{forgot.data.message}</FormMessage>

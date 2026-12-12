@@ -30,7 +30,7 @@ export function InterestPicker({ categories, selected, onChange, disabled }: Int
               disabled={disabled}
               onClick={() => toggle(category.id)}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors duration-200 disabled:cursor-wait ${
-                on ? 'bg-button text-paper' : 'bg-pill text-ink hover:bg-rule-strong'
+                on ? 'bg-button text-cream' : 'bg-pill text-ink hover:bg-rule-strong'
               }`}
             >
               {on && <CheckIcon />}

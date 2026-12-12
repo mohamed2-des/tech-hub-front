@@ -5,8 +5,21 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
-    <meta name="theme-color" content="#f6efe2" />
+    <meta name="theme-color" content="#f7f8fb" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Sets the colour mode before the first paint. Keep in step with src/lib/theme.ts
+      try {
+        const saved = localStorage.getItem('tech_hub.theme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#121418'
+        }
+      } catch {
+        // Storage is blocked: the light mode stays
+      }
+    </script>
     <title>Tech Hub</title>
   </head>
   <body>

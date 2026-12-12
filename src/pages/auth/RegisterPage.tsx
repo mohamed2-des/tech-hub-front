@@ -35,7 +35,6 @@ export default function RegisterPage() {
 
   return (
     <AuthShell title={t('auth.registerTitle')} lead={t('auth.registerLead')}>
-      <title>{`${t('account.cta')} · Tech Hub`}</title>
       <GoogleButton />
       <OrDivider />
 

@@ -41,3 +41,21 @@ export function ShareIcon({ className = 'h-5 w-5' }: { className?: string }) {
     </svg>
   )
 }
+
+export function ReplyIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M9.5 6 4 11.5 9.5 17" />
+      <path d="M4.5 11.5H14a6 6 0 0 1 6 6v1" />
+    </svg>
+  )
+}
+
+export function FlagIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M5.5 21V4.5" />
+      <path d="M5.5 4.5c2.4-1.4 4.8-1.4 7.2 0s4.8 1.4 7.2 0v8.5c-2.4 1.4-4.8 1.4-7.2 0s-4.8-1.4-7.2 0" />
+    </svg>
+  )
+}

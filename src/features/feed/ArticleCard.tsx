@@ -26,14 +26,14 @@ export function ArticleCard({ article, actions = true }: { article: Article; act
   return (
     <article
       style={trackStyle(article)}
-      className={`${CARD} flex h-full flex-col rounded-[14px] border border-rule-strong bg-paper p-2 transition-shadow duration-300 hover:shadow-lift`}
+      className={`${CARD} reveal flex h-full flex-col rounded-[14px] border border-rule-strong bg-paper p-2 transition-[translate,box-shadow,border-color] duration-300 ease-(--ease-out-expo) hover:border-accent/30 hover:shadow-lift motion-safe:hover:-translate-y-1`}
     >
       <div className="relative">
         <Cover article={article} className="aspect-[16/9] rounded-[8px]" />
         <TrackChip article={article} className="absolute start-2.5 top-2.5" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 px-3 pb-3 pt-4">
-        <h3 {...textLangProps(article)} className="line-clamp-3 text-pretty text-start text-[1.125rem] font-bold leading-[1.55]">
+        <h3 {...textLangProps(article)} className="line-clamp-3 text-pretty text-start text-[1.125rem] font-bold leading-[1.55] transition-colors duration-200 group-hover:text-accent">
           <Link to={href(article)} className={STRETCHED}>
             {article.title}
           </Link>
@@ -44,7 +44,7 @@ export function ArticleCard({ article, actions = true }: { article: Article; act
           </p>
         )}
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
-          {author && <bdi className="max-w-full truncate text-[0.8125rem] font-medium text-olive">{author}</bdi>}
+          {author && <bdi className="max-w-full truncate text-[0.8125rem] font-medium text-teal">{author}</bdi>}
           <StoryMeta article={article} />
         </div>
         {actions && (
@@ -61,7 +61,7 @@ export function ArticleCard({ article, actions = true }: { article: Article; act
 export function PictureCard({ article, large = false, className = '' }: { article: Article; large?: boolean; className?: string }) {
   const { locale } = useLocale()
   return (
-    <article style={trackStyle(article)} className={`${CARD} isolate flex flex-col justify-end rounded-[14px] text-paper ${className}`}>
+    <article style={trackStyle(article)} className={`${CARD} reveal isolate flex flex-col justify-end rounded-[14px] text-cream transition-[translate,box-shadow] duration-300 ease-(--ease-out-expo) hover:shadow-lift motion-safe:hover:-translate-y-1 ${className}`}>
       <CoverBackdrop article={article} foot={large ? 'half' : 'deep'} />
       <TrackChip article={article} className="absolute start-3 top-3" />
       <div className={large ? 'p-5 sm:p-6' : 'p-4'}>
@@ -99,7 +99,7 @@ export function StoryLine({ article, rank, showTrack = false }: { article: Artic
           </Link>
         </h3>
         <p className="mt-1 truncate text-[0.8125rem] text-ink-soft">
-          {showTrack && article.category ? <span className="font-medium text-[var(--track)]">{article.category.name}</span> : formatWhen(article.published_at, locale)}
+          {showTrack && article.category ? <span className="font-medium text-track">{article.category.name}</span> : formatWhen(article.published_at, locale)}
         </p>
       </div>
       {rank && <Cover article={article} plain className="h-14 w-16 shrink-0 rounded-[8px]" />}
@@ -111,7 +111,7 @@ export function StoryLine({ article, rank, showTrack = false }: { article: Artic
 export function TrackChip({ article, className = '' }: { article: Article; className?: string }) {
   const { t } = useLocale()
   return (
-    <span style={{ '--track': trackColor(article.category) } as CSSProperties} className={`inline-flex w-fit items-center rounded-full bg-[var(--track)] px-3 py-1.5 text-[0.75rem] font-medium leading-none text-paper ${className}`}>
+    <span style={{ '--track': trackColor(article.category) } as CSSProperties} className={`inline-flex w-fit items-center rounded-full bg-[var(--track)] px-3 py-1.5 text-[0.75rem] font-medium leading-none text-cream ${className}`}>
       {article.category?.name ?? t('team')}
     </span>
   )
@@ -148,7 +148,7 @@ export function Cover({ article, className = '', eager = false, plain = false }:
   }
   return (
     <div aria-hidden="true" style={trackStyle(article)} className={`flex items-end overflow-hidden bg-[var(--track)] p-4 ${className}`}>
-      {!plain && <span className="text-[clamp(1.25rem,3vw,2rem)] font-bold leading-tight text-paper">{article.category?.name ?? 'Tech Hub'}</span>}
+      {!plain && <span className="text-[clamp(1.25rem,3vw,2rem)] font-bold leading-tight text-cream">{article.category?.name ?? 'Tech Hub'}</span>}
     </div>
   )
 }

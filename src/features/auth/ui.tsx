@@ -17,7 +17,7 @@ export function AuthShell({ title, lead, children }: { title: string; lead?: str
 }
 
 const FIELD_CLASS =
-  'h-11 w-full rounded-full border border-rule-strong bg-paper px-4 text-[0.95rem] text-ink placeholder:text-ink-soft transition-colors focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 aria-[invalid=true]:border-[#c94a4a]'
+  'h-11 w-full rounded-full border border-rule-strong bg-paper px-4 text-[0.95rem] text-ink placeholder:text-ink-soft transition-colors focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 aria-[invalid=true]:border-alert'
 
 interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
   label: string
@@ -89,7 +89,7 @@ export function PasswordField({ label, hint, error, className = '', ...input }: 
 function FieldNote({ id, hint, error }: { id: string; hint?: string; error?: string | null }) {
   if (error) {
     return (
-      <p id={id} className="mt-2 text-[0.8125rem] leading-relaxed text-[#a33a3a]">
+      <p id={id} className="mt-2 text-[0.8125rem] leading-relaxed text-alert">
         {error}
       </p>
     )
@@ -110,7 +110,7 @@ export function SubmitButton({ pending, label, pendingLabel }: { pending: boolea
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-button px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
+      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-button px-6 text-[0.95rem] text-cream transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80"
     >
       {pending ? pendingLabel : label}
     </button>
@@ -148,7 +148,7 @@ export function FormMessage({ tone, children }: { tone: 'alert' | 'status'; chil
   return (
     <p
       role={tone}
-      className={`rounded-[10px] px-4 py-3 text-[0.875rem] leading-relaxed ${tone === 'alert' ? 'bg-[#fbeceb] text-[#8f2f2f]' : 'bg-ok-wash text-ok'}`}
+      className={`rounded-[10px] px-4 py-3 text-[0.875rem] leading-relaxed ${tone === 'alert' ? 'bg-alert-wash text-alert-deep' : 'bg-ok-wash text-ok'}`}
     >
       {children}
     </p>

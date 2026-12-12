@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FlagIcon, ReplyIcon } from '@/features/article/icons'
 import { ReaderAvatar } from '@/features/auth/ReaderAvatar'
 import { useInteractionGate } from '@/features/auth/useInteractionGate'
 import { useLocale } from '@/features/locale/LocaleContext'
@@ -64,7 +65,14 @@ export function CommentItem({ comment, slug }: { comment: Comment; slug: string 
           {mode !== 'edit' && (
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               {!isReply && (
-                <button type="button" className={textButton} onClick={() => guard(() => setMode(mode === 'reply' ? 'idle' : 'reply'))}>
+                // The main action: in blue with its arrow, so it never reads like "report"
+                <button
+                  type="button"
+                  aria-expanded={mode === 'reply'}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[0.8125rem] font-medium text-accent transition-colors hover:text-accent-deep"
+                  onClick={() => guard(() => setMode(mode === 'reply' ? 'idle' : 'reply'))}
+                >
+                  <ReplyIcon className="h-4 w-4 rtl:-scale-x-100" />
                   {t('comments.reply')}
                 </button>
               )}
@@ -79,21 +87,29 @@ export function CommentItem({ comment, slug }: { comment: Comment; slug: string 
                 </button>
               )}
               {comment.can.report && (
-                <button type="button" className={textButton} onClick={() => guard(() => setMode(mode === 'report' ? 'idle' : 'report'))}>
-                  {t('report.action')}
+                // A quiet flag at the far end, away from the other actions; red while its form is open
+                <button
+                  type="button"
+                  aria-label={t('report.action')}
+                  title={t('report.action')}
+                  aria-expanded={mode === 'report'}
+                  className="-m-1.5 ms-auto cursor-pointer rounded-full p-1.5 text-ink-soft transition-colors hover:bg-alert-wash hover:text-alert aria-expanded:text-alert"
+                  onClick={() => guard(() => setMode(mode === 'report' ? 'idle' : 'report'))}
+                >
+                  <FlagIcon />
                 </button>
               )}
             </div>
           )}
 
           {mode === 'confirm-delete' && (
-            <div role="alertdialog" aria-label={t('comments.deleteConfirm')} className="mt-3 flex flex-wrap items-center gap-4 rounded-[10px] bg-[#fbeceb] px-4 py-3 text-[0.875rem] text-[#8f2f2f]">
+            <div role="alertdialog" aria-label={t('comments.deleteConfirm')} className="mt-3 flex flex-wrap items-center gap-4 rounded-[10px] bg-alert-wash px-4 py-3 text-[0.875rem] text-alert-deep">
               <span>{t('comments.deleteConfirm')}</span>
               <button
                 type="button"
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(comment.id, { onSuccess: () => setMode('idle') })}
-                className="cursor-pointer rounded-full bg-[#a33a3a] px-4 py-1.5 text-paper transition-colors hover:bg-[#8f2f2f] disabled:opacity-60"
+                className="cursor-pointer rounded-full bg-alert-fill px-4 py-1.5 text-cream transition-colors hover:bg-alert-fill-deep disabled:opacity-60"
               >
                 {t('comments.delete')}
               </button>

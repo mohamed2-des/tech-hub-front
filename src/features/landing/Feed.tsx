@@ -27,7 +27,6 @@ export function Feed({ forYouState, asPage = false }: { forYouState: ForYouState
 
   return (
     <section id="latest" aria-labelledby="latest-title" className="min-w-0 scroll-mt-24">
-      {asPage && title && <title>{`${title} · Tech Hub`}</title>}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-rule-strong pb-4">
         <Heading id="latest-title" className={`font-bold leading-tight ${asPage ? 'min-h-[1.25em] text-[clamp(1.85rem,4vw,2.75rem)]' : 'text-[clamp(1.35rem,2.4vw,1.75rem)]'}`}>
           {title}

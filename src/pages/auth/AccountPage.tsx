@@ -22,7 +22,6 @@ export default function AccountPage() {
 
   return (
     <div className="mx-auto max-w-[42.5rem] px-5 pb-24 pt-12 sm:pt-16">
-      <title>{`${t('account.pageTitle')} · Tech Hub`}</title>
       <h1 className="text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.25]">{t('account.pageTitle')}</h1>
       <ProfileSection user={user} />
       <LanguageSection user={user} />
@@ -42,7 +41,7 @@ function Section({ title, lead, children }: { title: string; lead?: string; chil
   )
 }
 
-const PRIMARY = 'inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80'
+const PRIMARY = 'inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-6 text-[0.95rem] text-cream transition-colors duration-200 hover:bg-button-deep disabled:cursor-wait disabled:opacity-80'
 const SECONDARY = 'inline-flex h-10 cursor-pointer items-center rounded-full border border-ink px-5 text-sm transition-colors duration-200 hover:bg-wash disabled:cursor-wait disabled:opacity-70'
 
 function ProfileSection({ user }: { user: User }) {
@@ -93,7 +92,7 @@ function ProfileSection({ user }: { user: User }) {
               </button>
             )}
           </div>
-          <p className={`text-[0.8125rem] ${avatarProblem ? 'text-[#a33a3a]' : 'text-ink-soft'}`} role={avatarProblem ? 'alert' : undefined}>
+          <p className={`text-[0.8125rem] ${avatarProblem ? 'text-alert' : 'text-ink-soft'}`} role={avatarProblem ? 'alert' : undefined}>
             {avatarProblem ?? t('account.avatarHint')}
           </p>
           <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={onPickAvatar} className="hidden" aria-label={t('account.avatarChange')} />
@@ -235,7 +234,7 @@ function DeleteSection({ user }: { user: User }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-10 cursor-pointer items-center rounded-full border border-[#a33a3a] px-5 text-sm text-[#8f2f2f] transition-colors duration-200 hover:bg-[#fbeceb]"
+          className="inline-flex h-10 cursor-pointer items-center rounded-full border border-alert px-5 text-sm text-alert-deep transition-colors duration-200 hover:bg-alert-wash"
         >
           {t('account.deleteCta')}
         </button>
@@ -251,7 +250,7 @@ function DeleteSection({ user }: { user: User }) {
             <button
               type="submit"
               disabled={remove.isPending || !proof.trim()}
-              className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#a33a3a] px-6 text-[0.95rem] text-paper transition-colors duration-200 hover:bg-[#8f2f2f] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 cursor-pointer items-center rounded-full bg-alert-fill px-6 text-[0.95rem] text-cream transition-colors duration-200 hover:bg-alert-fill-deep disabled:cursor-not-allowed disabled:opacity-60"
             >
               {remove.isPending ? t('account.deleting') : t('account.deleteSubmit')}
             </button>

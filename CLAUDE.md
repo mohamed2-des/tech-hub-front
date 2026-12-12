@@ -90,6 +90,7 @@ src/
 - `viewer` on every article (lists and details) is `{ liked, bookmarked }` for a signed-in reader (the routes read the optional Bearer token) and `null` for guests. Like/bookmark hooks patch every cached copy of the article optimistically and roll back on error.
 - `GET /web/articles?sort=popular` orders by likes then comments (default `latest`).
 - `/` is the front page; `/?category=`, `/?feed=for-you` and `/?feed=all` open one list by itself. `ScrollRestoration` + `useHashScroll` (MainLayout) own scrolling. Look and layout: `DESIGN.md`.
+- Night mode: `data-theme="dark"` on `<html>` re-values the colour tokens in `src/index.css`; `src/lib/theme.ts` (`useTheme`) owns it. Use tokens only; the `dark:` variant is for exceptions.
 
 ---
 

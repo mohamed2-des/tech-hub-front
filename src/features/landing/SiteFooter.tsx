@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '@/features/auth/AuthContext'
 import { useLocale } from '@/features/locale/LocaleContext'
 import { useArticleCategories } from '@/hooks/api/useWebApi'
-import { WithBrand } from './parts'
+import { Brand, WithBrand } from './parts'
 
-/** The brown footer: the wordmark, then the sections, reading links and the reader's account. */
+/** The dark footer: the wordmark, then the sections, reading links and the reader's account. */
 export function SiteFooter() {
   const { t } = useLocale()
   const { isAuthenticated } = useAuth()
@@ -35,13 +35,11 @@ export function SiteFooter() {
   ].filter((column) => column.links.length > 0)
 
   return (
-    <footer className="bg-board text-paper [&_:focus-visible]:outline-paper">
+    <footer className="bg-board text-cream [&_:focus-visible]:outline-cream">
       <div className="mx-auto max-w-[80rem] px-5 sm:px-10">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-14 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
           <div className="col-span-2 md:col-span-1">
-            <Link to="/" lang="en" dir="ltr" className="inline-block text-[1.75rem] font-bold leading-none tracking-[-0.03em]">
-              Tech Hub
-            </Link>
+            <Brand onBoard size="footer" />
             <p className="mt-4 max-w-[20rem] text-[0.9375rem] leading-relaxed text-board-soft">{t('tagline')}</p>
           </div>
           {columns.map((column) => (
@@ -50,7 +48,7 @@ export function SiteFooter() {
               <ul className="mt-3">
                 {column.links.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="inline-block py-1.5 text-[0.875rem] text-board-soft transition-colors hover:text-paper">
+                    <Link to={link.to} className="inline-block py-1.5 text-[0.875rem] text-board-soft transition-colors hover:text-cream">
                       {link.label}
                     </Link>
                   </li>
@@ -59,7 +57,7 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <p className="border-t border-paper/15 py-6 text-[0.8125rem] text-board-soft">
+        <p className="border-t border-cream/15 py-6 text-[0.8125rem] text-board-soft">
           <WithBrand text={t('rights')} /> <bdi className="tabular">© {year}</bdi>
         </p>
       </div>

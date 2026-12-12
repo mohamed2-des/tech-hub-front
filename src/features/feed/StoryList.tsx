@@ -45,7 +45,7 @@ export function StoryList({ query, empty, width = 'wide' }: StoryListProps) {
         <button
           type="button"
           onClick={() => query.refetch()}
-          className="mt-5 cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper"
+          className="mt-5 cursor-pointer rounded-full border border-ink px-5 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-cream"
         >
           {t('retry')}
         </button>
@@ -73,7 +73,7 @@ export function StoryList({ query, empty, width = 'wide' }: StoryListProps) {
             type="button"
             onClick={() => query.fetchNextPage()}
             disabled={query.isFetchingNextPage}
-            className="cursor-pointer rounded-full border border-ink bg-paper px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper disabled:cursor-wait disabled:border-rule-strong disabled:text-ink-soft disabled:hover:bg-paper"
+            className="cursor-pointer rounded-full border border-ink bg-paper px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-cream disabled:cursor-wait disabled:border-rule-strong disabled:text-ink-soft disabled:hover:bg-paper"
           >
             {query.isFetchingNextPage ? t('feed.loading') : t('feed.loadMore')}
           </button>

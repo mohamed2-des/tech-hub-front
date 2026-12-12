@@ -70,7 +70,7 @@ export function NewsletterBox() {
             <button
               type="submit"
               disabled={subscribe.isPending}
-              className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent px-7 text-[0.9375rem] font-medium text-paper transition-colors duration-200 hover:bg-accent-deep disabled:cursor-wait disabled:opacity-80"
+              className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-action px-7 text-[0.9375rem] font-medium text-cream transition-colors duration-200 hover:bg-action-deep disabled:cursor-wait disabled:opacity-80"
             >
               {subscribe.isPending ? t('newsletter.sending') : t('newsletter.submit')}
             </button>

@@ -63,7 +63,7 @@ export function CommentsSection({ slug, count }: { slug: string; count: number }
             type="button"
             onClick={() => comments.fetchNextPage()}
             disabled={comments.isFetchingNextPage}
-            className="cursor-pointer rounded-full border border-ink px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-paper disabled:cursor-wait disabled:opacity-60"
+            className="cursor-pointer rounded-full border border-ink px-6 py-2.5 text-sm transition-colors duration-200 hover:bg-button hover:text-cream disabled:cursor-wait disabled:opacity-60"
           >
             {comments.isFetchingNextPage ? t('feed.loading') : t('comments.more')}
           </button>

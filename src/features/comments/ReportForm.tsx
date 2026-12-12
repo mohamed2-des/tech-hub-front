@@ -68,7 +68,7 @@ export function ReportForm({ commentId, onClose }: { commentId: number; onClose:
         className="mt-2 block w-full rounded-[10px] border border-rule-strong px-3 py-2 text-[0.9375rem] focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       {report.isError && (
-        <p role="alert" className="mt-2 text-[0.8125rem] text-[#a33a3a]">
+        <p role="alert" className="mt-2 text-[0.8125rem] text-alert">
           {getErrorMessage(report.error)}
         </p>
       )}
@@ -76,7 +76,7 @@ export function ReportForm({ commentId, onClose }: { commentId: number; onClose:
         <button
           type="submit"
           disabled={reason === null || report.isPending}
-          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-cream transition-colors duration-200 hover:bg-button-deep disabled:cursor-not-allowed disabled:opacity-40"
         >
           {report.isPending ? t('report.sending') : t('report.submit')}
         </button>

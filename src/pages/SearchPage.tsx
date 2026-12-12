@@ -31,7 +31,6 @@ export default function SearchPage() {
 
   return (
     <div className="mx-auto max-w-[80rem] px-5 pb-24 pt-10 sm:px-10 sm:pt-14">
-      <title>{query ? `${query} · Tech Hub` : `${t('search.title')} · Tech Hub`}</title>
 
       <h1 className="text-[clamp(1.85rem,4.5vw,2.625rem)] font-bold leading-[1.35]">{t('search.title')}</h1>
 

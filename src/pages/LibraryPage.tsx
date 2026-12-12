@@ -16,7 +16,6 @@ export default function LibraryPage() {
 
   return (
     <div className="mx-auto max-w-[80rem] px-5 pb-24 pt-10 sm:px-10 sm:pt-14">
-      <title>{`${t('library.title')} · Tech Hub`}</title>
       <h1 className="text-center text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.25]">{t('library.title')}</h1>
       <p className="mt-3 text-center text-[1.0625rem] text-ink-soft">{online ? t('library.lead') : t('offline.libraryNote')}</p>
       <div className="mt-8 border-t border-rule-strong pt-8">{online ? <OnlineLibrary /> : <OfflineLibrary />}</div>

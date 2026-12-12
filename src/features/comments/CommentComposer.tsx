@@ -60,7 +60,7 @@ export function CommentComposer({ placeholder, submitLabel, onSubmit, initial = 
         className="block w-full resize-y rounded-[10px] border border-rule-strong bg-paper px-4 py-3 font-serif text-[1rem] leading-[1.8] text-ink placeholder:text-ink-soft focus:outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70"
       />
       {error && (
-        <p role="alert" className="mt-2 text-[0.8125rem] text-[#a33a3a]">
+        <p role="alert" className="mt-2 text-[0.8125rem] text-alert">
           {error}
         </p>
       )}
@@ -68,7 +68,7 @@ export function CommentComposer({ placeholder, submitLabel, onSubmit, initial = 
         <button
           type="submit"
           disabled={!ready || pending}
-          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-paper transition-colors duration-200 hover:bg-button-deep disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 cursor-pointer items-center rounded-full bg-button px-5 text-sm text-cream transition-colors duration-200 hover:bg-button-deep disabled:cursor-not-allowed disabled:opacity-40"
         >
           {pending ? t('comments.publishing') : submitLabel}
         </button>
