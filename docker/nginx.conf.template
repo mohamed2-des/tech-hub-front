@@ -1,0 +1,29 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    # Docker's DNS; looked up per request so nginx starts even if the backend is down
+    resolver 127.0.0.11 valid=60s;
+
+    # Shared article links: the API's Open Graph page for link previews
+    location /s/ {
+        set $backend ${BACKEND_URL};
+        proxy_pass $backend;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
+    }
+
+    # Hashed build files never change
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # index.html, sw.js and the manifest must be revalidated so new versions show up
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ /index.html;
+    }
+}
